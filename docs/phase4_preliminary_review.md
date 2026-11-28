@@ -1,38 +1,40 @@
-# Phase 4 preliminary case review
+# Phase 4 status and AI annotation review
 
-Review date and provisional scenario date: **2026-11-28**.
+**Snapshot date:** 2026-11-28
+**Local repository:** `C:\Projects\statuteradar`
+**Candidate reviewed:** `data/golden/cases_reviewed_candidate_20261128_v6.jsonl`
 
-This is a preparation memo, not an independent annotation or legal opinion. It records why the ten seed cases are not ready to receive substantive gold labels. The annotator packets remain blank; no labels or agreement scores have been invented. A qualified reviewer must verify current law and case facts before final adjudication.
+## Work completed in this checkout
 
-## Time-sensitive commencement check
+- The local Phase 4 branch was fast-forwarded to the fetched `origin/main` commit, bringing the merged Phase 5 and Phase 6 work into this same checkout.
+- The two existing annotator packets and the user-provided adjudication file were preserved.
+- The v6 candidate validates structurally: 10 cases, 6 adjudicated `INDEPENDENT`, and 4 `NEEDS_REVIEW` (cases 005, 007, 008, and 010). Unresolved cases have no scored split.
+- A separate Codex AI second-pass annotation is recorded in `data/golden/annotations/phase4_codex_ai_review_20261128.csv`. It is explicitly marked AI-authored and does not overwrite or impersonate either annotator or the named reviewer.
+- The DPDP commencement schedule was checked against official G.S.R. 843(E), G.S.R. 846(E), the G.S.R. 892(E) corrigendum, and MeitY's 14 Nov 2026 PIB release (PRID 2336151). The release states that the other key rights and fiduciary obligations are scheduled for 13 May 2027. The dates support the limited conclusion that cited DPDP s.8, s.9, s.16 and Rules r.15 are not operative on 2026-11-28. This does not resolve GDPR territorial scope or other missing case facts.
 
-India's 13 November 2025 commencement notification schedules DPDP Act sections 3–17, including sections 8, 9, and 16, for eighteen months after Gazette publication. The 2025 Rules schedule rules 3, 5–16, 22, and 23 on the same timetable. On the selected 28 November 2026 date, those provisions are scheduled to commence on 13 May 2027. Verify that no later notification changed the schedule before using the dataset. Sources: [MeitY commencement notification G.S.R. 843(E)](https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf) and [MeitY DPDP Rules 2025 G.S.R. 846(E)](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf?v=20261027115856).
+## Current result
 
-GDPR applicability cannot be inferred from an EU resident's location alone. For these non-EU organizations, annotators must inspect the specific Article 3 facts (establishment, offering goods or services to people in the Union, or monitoring their behavior) and identify the responsible controller/processor. Transfers also require a covered exporter and an actual Chapter V transfer. Use the [official EUR-Lex GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/).
+The v6 candidate is **a structurally valid reviewed candidate, not a finished gold benchmark**. Six date-specific dispositions are adjudicated, while four cases remain explicitly unresolved. The AI packet agrees with those six dispositions and preserves the same four review blockers; it is a separate machine-generated second pass, not independent human verification. The candidate currently has no `gold_predicates` and no `dev`/`test` split.
 
-CCPA coverage requires facts about the business, California activity, and current statutory thresholds; do not infer coverage from a California consumer alone. Start with the [California Privacy Protection Agency FAQ](https://cppa.ca.gov/faq) and verify the threshold effective for the selected date.
+The A/B label summary records 10 cases, 100% exact label agreement and Cohen's kappa 1.0. This is label-only agreement on a small sample; it does not establish predicate agreement, legal correctness, or benchmark readiness. The adjudicator appropriately changed two cases to `NEEDS_REVIEW` despite A/B consensus because consensus did not resolve missing facts.
 
-## Case-by-case blockers
+## Remaining Phase 4 gates
 
-| Case | Required review before a substantive label |
-| --- | --- |
-| case-001 | Establish GDPR Article 3 scope and the Article 17 erasure ground; the cited DPDP section 8(7) is not yet in force on the selected date. |
-| case-002 | Identify the actual retention law, record, purpose, and duration; establish GDPR scope and whether Article 17(3)(b) applies. DPDP section 8(7) is not yet in force. |
-| case-003 | Verify GDPR scope and the relevant Article 17(1) ground. The DPDP erasure provision is not yet in force on the selected date. |
-| case-004 | Name and verify the retention obligation and its exact coverage; establish GDPR scope. The DPDP provision is not yet in force. |
-| case-005 | Verify GDPR scope, CCPA business coverage and threshold, and that both laws govern the same record and operation. |
-| case-006 | DPDP Rule 15 is not yet in force on the selected date. Establish GDPR territorial scope, exporter/controller roles, and the applicable transfer mechanism. |
-| case-007 | Identify the actual exporter and roles, establish GDPR Article 3 scope, and determine whether the movement is a Chapter V transfer. |
-| case-008 | DPDP section 16 and Rule 15 are not yet in force on the selected date. The hypothetical restriction and available GDPR safeguard do not alone establish contradictory duties; establish applicability and whether the same transfer is required. |
-| case-009 | DPDP section 9 is not yet in force on the selected date. Provide the child's age and relevant Member State threshold, and establish GDPR Article 3 and Article 8 conditions. |
-| case-010 | Establish CCPA and GDPR coverage and whether the same actor, data, purpose, and operation are actually constrained. The current scenario does not establish this overlap. |
+1. Resolve case 005's GDPR Art. 3 and CCPA business-scope facts and applicable deletion conditions.
+2. Decide whether case 007 should be redesigned as a two-jurisdiction scenario or removed from the cross-jurisdiction set; establish exporter/transfer facts.
+3. Correct case 008's conflict between its assumed operative restriction and the selected pre-commencement date, then independently verify the relevant restriction if it is meant to be real.
+4. Resolve case 010's overlap and both statutes' coverage facts, or rewrite it to state clearly that operations are separate.
+5. Jointly freeze a predicate schema before populating `gold_predicates`; the current guide says this must be agreed and no such schema exists in the repository.
+6. Expand beyond the 10 seed cases toward the guide's 30–40 cases, then create ID-based development and test splits after the scenario set and labels are frozen. Do not tune on a test split.
+7. Have an independent human reviewer verify case facts, citations, commencement status, adjudications and final predicates before calling the dataset gold. An AI pass cannot serve as that independent human review.
 
-The conservative provisional disposition is **unresolved / NEEDS_REVIEW for all ten cases** until the listed facts and legal questions are addressed. This disposition is not written into either annotator packet and is not a gold label. The project must not calculate model accuracy from these cases in this state.
+## Source links
 
-## Completion gate
+- [Official commencement notification G.S.R. 843(E)](https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf)
+- [Official DPDP Rules G.S.R. 846(E)](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+- [Official Rules corrigendum G.S.R. 892(E)](https://www.meity.gov.in/static/uploads/2025/12/3c7ebbae0e5456f493f486e6845df86b.pdf)
+- [MeitY PIB release, 14 Nov 2026, PRID 2336151](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2336151&lang=2&reg=3)
+- [GDPR official text on EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
+- [California Privacy Protection Agency CCPA FAQ](https://cppa.ca.gov/faq)
 
-1. A legal reviewer confirms the selected as-of date and each cited provision's status and scope.
-2. The team supplies missing scenario facts or removes cases that cannot be made determinate.
-3. Two annotators independently complete the dated packets. They must not copy this memo as if it were an independent annotation.
-4. The team freezes the predicate schema, compares labels, adjudicates every disagreement, and builds a new reviewed candidate with `scripts/finalize_golden_annotations.py`.
-5. Keep `NEEDS_REVIEW` rows out of scored splits. Expand the reviewed dataset toward the 30–40 cases specified in the labeling guide, split by case ID, then evaluate only after labels and the schema are frozen.
+This is a research dataset status memo, not legal advice.
