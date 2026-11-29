@@ -1,0 +1,1810 @@
+[
+  {
+    "chunk_id": "gdpr:art12:p3",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "provide information on action taken on a request under Articles 15 to 22 to the data subject",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "inform the data subject of any extension within one month of receipt of the request, together with the reasons for the delay",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall inform the data subject of any such extension within one month of receipt of the request, together with the reasons for the delay.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "controller",
+          "action": "extend the period by two further months where necessary, taking into account the complexity and number of the requests",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "That period may be extended by two further months where necessary, taking into account the complexity and number of the requests.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "provide information by electronic means where possible, unless otherwise requested by the data subject",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Where the data subject makes the request by electronic form means, the information shall be provided by electronic means where possible, unless otherwise requested by the data subject.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request.",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall provide information on action taken on a request under Articles 15 to 22 to the data subject without undue delay and in any event within one month of receipt of the request.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "inform the data subject of any extension within one month of receipt of the request, together with the reasons for the delay",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall inform the data subject of any such extension within one month of receipt of the request, together with the reasons for the delay.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "controller",
+          "action": "extend the period by two further months where necessary, taking into account the complexity and number of the requests",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "That period may be extended by two further months where necessary, taking into account the complexity and number of the requests.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "provide information by electronic means where possible, unless otherwise requested by the data subject",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Where the data subject makes the request by electronic form means, the information shall be provided by electronic means where possible, unless otherwise requested by the data subject.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "rejected",
+    "error_type": "MissingExplicitActorError",
+    "error": "obligation 4 actor does not match the named actor in gdpr:art12:p3: 'controller'"
+  },
+  {
+    "chunk_id": "gdpr:art25:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "implement appropriate technical and organisational measures",
+          "data_category": "technical and organisational measures",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the controller shall, both at the time of the determination of the means for processing and at the time of the processing itself, implement appropriate technical and organisational measures",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "integrate the necessary safeguards into the processing",
+          "data_category": "safeguards",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "in order to meet the requirements of this Regulation and protect the rights of data subjects",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "implement appropriate technical and organisational measures",
+          "data_category": "technical and organisational measures",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the controller shall, both at the time of the determination of the means for processing and at the time of the processing itself, implement appropriate technical and organisational measures",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "integrate the necessary safeguards into the processing",
+          "data_category": "safeguards",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "in order to meet the requirements of this Regulation and protect the rights of data subjects",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "gdpr:art25:p1",
+      "citation": "GDPR Art. 25(1)",
+      "instrument": "GDPR",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "implement appropriate technical and organisational measures",
+          "data_category": "technical and organisational measures",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the controller shall, both at the time of the determination of the means for processing and at the time of the processing itself, implement appropriate technical and organisational measures",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art25:p1:obl:1",
+          "source_chunk_id": "gdpr:art25:p1",
+          "citation": "GDPR Art. 25(1)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "integrate the necessary safeguards into the processing",
+          "data_category": "safeguards",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "in order to meet the requirements of this Regulation and protect the rights of data subjects",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art25:p1:obl:2",
+          "source_chunk_id": "gdpr:art25:p1",
+          "citation": "GDPR Art. 25(1)",
+          "instrument": "GDPR"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "gdpr:art7:p3",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to withdraw his or her consent at any time",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to withdraw his or her consent at any time.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "be informed thereof",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "withdraw consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to withdraw his or her consent at any time.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to withdraw his or her consent at any time.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "be informed thereof.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "withdraw consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "gdpr:art7:p3",
+      "citation": "GDPR Art. 7(3)",
+      "instrument": "GDPR",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to withdraw his or her consent at any time.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to withdraw his or her consent at any time.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art7:p3:obl:1",
+          "source_chunk_id": "gdpr:art7:p3",
+          "citation": "GDPR Art. 7(3)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "be informed thereof.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art7:p3:obl:2",
+          "source_chunk_id": "gdpr:art7:p3",
+          "citation": "GDPR Art. 7(3)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Prior to giving consent, the data subject shall be informed thereof.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art7:p3:obl:3",
+          "source_chunk_id": "gdpr:art7:p3",
+          "citation": "GDPR Art. 7(3)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "withdraw consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art7:p3:obl:4",
+          "source_chunk_id": "gdpr:art7:p3",
+          "citation": "GDPR Art. 7(3)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "give consent.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "It shall be as easy to withdraw as to give consent.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art7:p3:obl:5",
+          "source_chunk_id": "gdpr:art7:p3",
+          "citation": "GDPR Art. 7(3)",
+          "instrument": "GDPR"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "gdpr:art21:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to object",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to object, on grounds relating to his or her particular situation, at any time to processing of personal data concerning him or her which is based on point (e) or (f) of Article 6(1), including profiling based on those provisions.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "no longer process the personal data",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall no longer process the personal data unless the controller demonstrates compelling legitimate grounds for the processing which override the interests, rights and freedoms of the data subject or for the establishment, exercise or defence of legal claims.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to object, on grounds relating to his or her particular situation, at any time to processing of personal data concerning him or her which is based on point (e) or (f) of Article 6(1), including profiling based on those provisions.",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to object, on grounds relating to his or her particular situation, at any time to processing of personal data concerning him or her which is based on point (e) or (f) of Article 6(1), including profiling based on those provisions.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "no longer process the personal data",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall no longer process the personal data unless the controller demonstrates compelling legitimate grounds for the processing which override the interests, rights and freedoms of the data subject or for the establishment, exercise or defence of legal claims.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "gdpr:art21:p1",
+      "citation": "GDPR Art. 21(1)",
+      "instrument": "GDPR",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "data subject",
+          "action": "have the right to object, on grounds relating to his or her particular situation, at any time to processing of personal data concerning him or her which is based on point (e) or (f) of Article 6(1), including profiling based on those provisions.",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The data subject shall have the right to object, on grounds relating to his or her particular situation, at any time to processing of personal data concerning him or her which is based on point (e) or (f) of Article 6(1), including profiling based on those provisions.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art21:p1:obl:1",
+          "source_chunk_id": "gdpr:art21:p1",
+          "citation": "GDPR Art. 21(1)",
+          "instrument": "GDPR"
+        },
+        {
+          "modality": "MUST",
+          "actor": "controller",
+          "action": "no longer process the personal data",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The controller shall no longer process the personal data unless the controller demonstrates compelling legitimate grounds for the processing which override the interests, rights and freedoms of the data subject or for the establishment, exercise or defence of legal claims.",
+          "extraction_confidence": 100,
+          "predicate_id": "gdpr:art21:p1:obl:2",
+          "source_chunk_id": "gdpr:art21:p1",
+          "citation": "GDPR Art. 21(1)",
+          "instrument": "GDPR"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "dpdp:s4:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MAY",
+          "actor": "A person",
+          "action": "process the personal data of a Data Principal",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for a lawful purpose,— (a) for which the Data Principal has given her consent; or (b) for certain legitimate uses.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MAY",
+          "actor": "A person",
+          "action": "process the personal data of a Data Principal",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for a lawful purpose,— (a) for which the Data Principal has given her consent; or (b) for certain legitimate uses.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "dpdp:s4:p1",
+      "citation": "DPDP s.4(1)",
+      "instrument": "DPDP",
+      "obligations": [
+        {
+          "modality": "MAY",
+          "actor": "A person",
+          "action": "process the personal data of a Data Principal",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for a lawful purpose,— (a) for which the Data Principal has given her consent; or (b) for certain legitimate uses.",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s4:p1:obl:1",
+          "source_chunk_id": "dpdp:s4:p1",
+          "citation": "DPDP s.4(1)",
+          "instrument": "DPDP"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "dpdp:s8:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "A Data Fiduciary",
+          "action": "be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary undertaken by it or on its behalf by a Data Processor.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of General a Data Principal to carry out the duties provided under this Act, be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary. undertaken by it or on its behalf by a Data Processor.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "A Data Fiduciary",
+          "action": "be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary undertaken by it or on its behalf by a Data Processor.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of General a Data Principal to carry out the duties provided under this Act, be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary. undertaken by it or on its behalf by a Data Processor.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "dpdp:s8:p1",
+      "citation": "DPDP s.8(1)",
+      "instrument": "DPDP",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "A Data Fiduciary",
+          "action": "be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary undertaken by it or on its behalf by a Data Processor.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of General a Data Principal to carry out the duties provided under this Act, be responsible for complying obligations of Data with the provisions of this Act and the rules made thereunder in respect of any processing Fiduciary. undertaken by it or on its behalf by a Data Processor.",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s8:p1:obl:1",
+          "source_chunk_id": "dpdp:s8:p1",
+          "citation": "DPDP s.8(1)",
+          "instrument": "DPDP"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "dpdp:s8:p3",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary processing",
+          "action": "ensure completeness, accuracy and consistency",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall ensure its completeness, accuracy and consistency",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary processing",
+          "action": "ensure completeness, accuracy and consistency",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall ensure its completeness, accuracy and consistency",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "dpdp:s8:p3",
+      "citation": "DPDP s.8(3)",
+      "instrument": "DPDP",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary processing",
+          "action": "ensure completeness, accuracy and consistency",
+          "data_category": "personal data",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall ensure its completeness, accuracy and consistency",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s8:p3:obl:1",
+          "source_chunk_id": "dpdp:s8:p3",
+          "citation": "DPDP s.8(3)",
+          "instrument": "DPDP"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "dpdp:s6:p3",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "the Data Principal",
+          "action": "be presented with a request for consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Every request for consent under the provisions of this Act or the rules made thereunder shall be presented to the Data Principal",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "the Data Principal",
+          "action": "access the request in a specified language",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "giving her the option to access such request in English or any language specified in the Eighth Schedule to the Constitution",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Protection Officer or the Data Fiduciary's authorised person",
+          "action": "provide contact details for response to communication from the Data Principal",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "or of any other person authorised by the Data Fiduciary to respond to any communication from the Data Principal",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "the Data Principal",
+          "action": "be presented with a request for consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Every request for consent under the provisions of this Act or the rules made thereunder shall be presented to the Data Principal",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "the Data Principal",
+          "action": "access the request in a specified language",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "giving her the option to access such request in English or any language specified in the Eighth Schedule to the Constitution",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Protection Officer or the Data Fiduciary's authorised person",
+          "action": "provide contact details for response to communication from the Data Principal",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "or of any other person authorised by the Data Fiduciary to respond to any communication from the Data Principal",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "dpdp:s6:p3",
+      "citation": "DPDP s.6(3)",
+      "instrument": "DPDP",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "the Data Principal",
+          "action": "be presented with a request for consent",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Every request for consent under the provisions of this Act or the rules made thereunder shall be presented to the Data Principal",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s6:p3:obl:1",
+          "source_chunk_id": "dpdp:s6:p3",
+          "citation": "DPDP s.6(3)",
+          "instrument": "DPDP"
+        },
+        {
+          "modality": "MAY",
+          "actor": "the Data Principal",
+          "action": "access the request in a specified language",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "giving her the option to access such request in English or any language specified in the Eighth Schedule to the Constitution",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s6:p3:obl:2",
+          "source_chunk_id": "dpdp:s6:p3",
+          "citation": "DPDP s.6(3)",
+          "instrument": "DPDP"
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Protection Officer or the Data Fiduciary's authorised person",
+          "action": "provide contact details for response to communication from the Data Principal",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "or of any other person authorised by the Data Fiduciary to respond to any communication from the Data Principal",
+          "extraction_confidence": 100,
+          "predicate_id": "dpdp:s6:p3:obl:3",
+          "source_chunk_id": "dpdp:s6:p3",
+          "citation": "DPDP s.6(3)",
+          "instrument": "DPDP"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "dpdp_rules:r3:pta",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "present",
+          "data_category": "notice",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The notice given by the Data Fiduciary to the Data Principal shall— be presented",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "be understandable",
+          "data_category": "understandable",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The notice given by the Data Fiduciary to the Data Principal shall— be understandable",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "presented",
+          "data_category": "notice",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The notice given by the Data Fiduciary to the Data Principal shall— be presented",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "be understandable",
+          "data_category": "understandable",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "The notice given by the Data Fiduciary to the Data Principal shall— be understandable",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": false,
+    "status": "rejected",
+    "error_type": "UngroundedEvidenceError",
+    "error": "obligation 2 evidence quote is not present in dpdp_rules:r3:pta"
+  },
+  {
+    "chunk_id": "dpdp_rules:r4:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "A person who fulfils the conditions for registration of Consent Managers",
+          "action": "apply to the Board for registration as a Consent Manager",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "may apply to the Board for registration as a Consent Manager by furnishing such particulars and such other information and documents as the Board may publish in this behalf on its website.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Board",
+          "action": "publish on its website",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "on its website.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "A person who fulfils the conditions for registration of Consent Managers",
+          "action": "apply to the Board for registration as a Consent Manager by furnishing such particulars and such other information and documents as the Board may publish in this behalf on its website.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "may apply to the Board for registration as a Consent Manager by furnishing such particulars and such other information and documents as the Board may publish in this behalf on its website.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Board",
+          "action": "publish on its website",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "on its website.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "rejected",
+    "error_type": "MissingExplicitActorError",
+    "error": "obligation 1 actor does not match the named actor in dpdp_rules:r4:p1: 'A person who fulfils the conditions for registration of Consent Managers'"
+  },
+  {
+    "chunk_id": "dpdp_rules:r7:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (a) a description of the breach, including its nature, extent and the timing of its occurrence",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (a) a description of the breach, including its nature, extent and the timing of its occurrence",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (b) the consequences relevant to her, that are likely to arise from the breach",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (b) the consequences relevant to her, that are likely to arise from the breach",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (c) the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (c) the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (d) the safety measures that she may take to protect her interests; and (e) business contact information of a person who is able to respond on behalf of the Data Fiduciary, to queries, if any, of the Data Principal",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (d) the safety measures that she may take to protect her interests; and (e) business contact information of a person who is able to respond on behalf of the Data Fiduciary, to queries, if any, of the Data Principal",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [
+        {
+          "kind": "exception",
+          "text": "Paragraph 1 does not apply where retention is required by law",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "Paragraph 1 does not apply where retention is required by law",
+          "extraction_confidence": 100
+        }
+      ],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (a) a description of the breach, including its nature, extent and the timing of its occurrence",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (a) a description of the breach, including its nature, extent and the timing of its occurrence",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (b) the consequences relevant to her, that are likely to arise from the breach",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (b) the consequences relevant to her, that are likely to arise from the breach",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (c) the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (c) the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "the Data Fiduciary",
+          "action": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (d) the safety measures that she may take to protect her interests; and (e) business contact information of a person who is able to respond on behalf of the Data Fiduciary, to queries, if any, of the Data Principal",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary, — (d) the safety measures that she may take to protect her interests; and (e) business contact information of a person who is able to respond on behalf of the Data Fiduciary, to queries, if any, of the Data Principal",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [
+        {
+          "kind": "exception",
+          "text": "Paragraph 1 does not apply where retention is required by law",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "Paragraph 1 does not apply where retention is required by law",
+          "extraction_confidence": 100
+        }
+      ],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": false,
+    "status": "rejected",
+    "error_type": "UngroundedEvidenceError",
+    "error": "obligation 2 evidence quote is not present in dpdp_rules:r7:p1"
+  },
+  {
+    "chunk_id": "dpdp_rules:r10:p1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "adopt appropriate technical and organisational measures",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A Data Fiduciary shall adopt appropriate technical and organisational measures",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall observe due diligence",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "Data Fiduciary",
+          "action": "check that the individual identifying herself as the parent is an adult who is identifiable",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (a) reliable details of identity and age of the individual available with the Data Fiduciary;",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (a) reliable details of identity and age of the individual available with the Data Fiduciary;",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (i) by the individual;",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (i) by the individual;",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (ii) through a virtual token mapped to such details, which is issued by an authorised entity.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (ii) through a virtual token mapped to such details, which is issued by an authorised entity.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [
+        {
+          "kind": "exception",
+          "text": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "extraction_confidence": 100
+        },
+        {
+          "kind": "scope",
+          "text": "by reference to—",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "extraction_confidence": 100
+        }
+      ],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "adopt appropriate technical and organisational measures",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A Data Fiduciary shall adopt appropriate technical and organisational measures",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall observe due diligence",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MAY",
+          "actor": "Data Fiduciary",
+          "action": "check that the individual identifying herself as the parent is an adult who is identifiable",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "shall observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (a) reliable details of identity and age of the individual available with the Data Fiduciary;",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (a) reliable details of identity and age of the individual available with the Data Fiduciary;",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (i) by the individual;",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (i) by the individual;",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "Data Fiduciary",
+          "action": "observe due diligence, for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (ii) through a virtual token mapped to such details, which is issued by an authorised entity.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to— (b) details of identity and age, voluntarily provided — (ii) through a virtual token mapped to such details, which is issued by an authorised entity.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [
+        {
+          "kind": "exception",
+          "text": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India",
+          "extraction_confidence": 100
+        },
+        {
+          "kind": "scope",
+          "text": "by reference to—",
+          "applies_to": null,
+          "condition": null,
+          "evidence_quote": "for checking that the individual identifying herself as the parent is an adult who is identifiable if required in connection with compliance with any law for the time being in force in India, by reference to—",
+          "extraction_confidence": 100
+        }
+      ],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": false,
+    "status": "rejected",
+    "error_type": "UngroundedEvidenceError",
+    "error": "obligation 8 evidence quote is not present in dpdp_rules:r10:p1"
+  },
+  {
+    "chunk_id": "ccpa:s1798.100:pa:pt1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "a business that controls the collection of a consumer’s personal information",
+          "action": "inform consumers of the following",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "inform consumers of the following: The categories of personal information to be collected and the purposes for which the categories of personal information are collected or used and whether that information is sold or shared.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "a business",
+          "action": "not collect additional categories of personal information or use personal information collected for additional purposes",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business shall not collect additional categories of personal information or use personal information collected for additional purposes that are incompatible with the disclosed purpose for which the personal information was collected without providing the consumer with notice consistent with this section.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "a business that controls the collection of a consumer’s personal information",
+          "action": "inform consumers of the following: The categories of personal information to be collected and the purposes for which the categories of personal information are collected or used and whether that information is sold or shared.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "inform consumers of the following: The categories of personal information to be collected and the purposes for which the categories of personal information are collected or used and whether that information is sold or shared.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "a business",
+          "action": "not collect additional categories of personal information or use personal information collected for additional purposes that are incompatible with the disclosed purpose for which the personal information was collected without providing the consumer with notice consistent with this section.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business shall not collect additional categories of personal information or use personal information collected for additional purposes that are incompatible with the disclosed purpose for which the personal information was collected without providing the consumer with notice consistent with this section.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "ccpa:s1798.100:pa:pt1",
+      "citation": "CCPA §1798.100(a)(1)",
+      "instrument": "CCPA",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "a business that controls the collection of a consumer’s personal information",
+          "action": "inform consumers of the following: The categories of personal information to be collected and the purposes for which the categories of personal information are collected or used and whether that information is sold or shared.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "inform consumers of the following: The categories of personal information to be collected and the purposes for which the categories of personal information are collected or used and whether that information is sold or shared.",
+          "extraction_confidence": 100,
+          "predicate_id": "ccpa:s1798.100:pa:pt1:obl:1",
+          "source_chunk_id": "ccpa:s1798.100:pa:pt1",
+          "citation": "CCPA §1798.100(a)(1)",
+          "instrument": "CCPA"
+        },
+        {
+          "modality": "MUST",
+          "actor": "a business",
+          "action": "not collect additional categories of personal information or use personal information collected for additional purposes that are incompatible with the disclosed purpose for which the personal information was collected without providing the consumer with notice consistent with this section.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business shall not collect additional categories of personal information or use personal information collected for additional purposes that are incompatible with the disclosed purpose for which the personal information was collected without providing the consumer with notice consistent with this section.",
+          "extraction_confidence": 100,
+          "predicate_id": "ccpa:s1798.100:pa:pt1:obl:2",
+          "source_chunk_id": "ccpa:s1798.100:pa:pt1",
+          "citation": "CCPA §1798.100(a)(1)",
+          "instrument": "CCPA"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "ccpa:s1798.105:pb",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business that collects personal information about consumers shall disclose, pursuant to Section 1798.130, the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "request deletion of personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose, pursuant to Section 1798.130, the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business that collects personal information about consumers shall disclose, pursuant to Section 1798.130, the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "request deletion of personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "ccpa:s1798.105:pb",
+      "citation": "CCPA §1798.105(b)",
+      "instrument": "CCPA",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose, pursuant to Section 1798.130, the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A business that collects personal information about consumers shall disclose, pursuant to Section 1798.130, the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100,
+          "predicate_id": "ccpa:s1798.105:pb:obl:1",
+          "source_chunk_id": "ccpa:s1798.105:pb",
+          "citation": "CCPA §1798.105(b)",
+          "instrument": "CCPA"
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "request deletion of personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "the consumer’s rights to request the deletion of the consumer’s personal information.",
+          "extraction_confidence": 100,
+          "predicate_id": "ccpa:s1798.105:pb:obl:2",
+          "source_chunk_id": "ccpa:s1798.105:pb",
+          "citation": "CCPA §1798.105(b)",
+          "instrument": "CCPA"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  },
+  {
+    "chunk_id": "ccpa:s1798.110:pa",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "consumer or business",
+          "action": "request that a business disclose",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A consumer shall have the right to request that a business that collects personal information about the consumer disclose to the consumer the following:",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the following categories of personal information",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A consumer shall have the right to request that a business that collects personal information about the consumer disclose to the consumer the following:",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the categories of sources from which the personal information is collected",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(2) The categories of sources from which the personal information is collected.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the business or commercial purpose for collecting, selling, or sharing personal information",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(3) The business or commercial purpose for collecting, selling, or sharing personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the categories of third parties to whom the business discloses personal information",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(4) The categories of third parties to whom the business discloses personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the specific pieces of personal information it has collected about the consumer",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(5) The specific pieces of personal information it has collected about that consumer.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "consumer or business",
+          "action": "request that a business disclose",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A consumer shall have the right to request that a business that collects personal information about the consumer disclose to the consumer the following:",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the following categories of personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "A consumer shall have the right to request that a business that collects personal information about the consumer disclose to the consumer the following:",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the categories of sources from which the personal information is collected",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(2) The categories of sources from which the personal information is collected.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the business or commercial purpose for collecting, selling, or sharing personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(3) The business or commercial purpose for collecting, selling, or sharing personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the categories of third parties to whom the business discloses personal information",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(4) The categories of third parties to whom the business discloses personal information.",
+          "extraction_confidence": 100
+        },
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "disclose the specific pieces of personal information it has collected about the consumer",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "(5) The specific pieces of personal information it has collected about that consumer.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "rejected",
+    "error_type": "MissingExplicitActorError",
+    "error": "obligation 2 actor does not match the named actor in ccpa:s1798.110:pa: 'business'"
+  },
+  {
+    "chunk_id": "ccpa:s1798.135:pa:pt1",
+    "schema_valid": true,
+    "raw_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "data_category": null,
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "draft_payload": {
+      "outcome": "obligations",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "extraction_confidence": 100
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    },
+    "all_quotes_grounded": true,
+    "status": "accepted",
+    "result": {
+      "source_chunk_id": "ccpa:s1798.135:pa:pt1",
+      "citation": "CCPA §1798.135(a)(1)",
+      "instrument": "CCPA",
+      "obligations": [
+        {
+          "modality": "MUST",
+          "actor": "business",
+          "action": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "data_category": "personal information",
+          "condition": null,
+          "constraint": null,
+          "exceptions": [],
+          "evidence_quote": "Provide a clear and conspicuous link on the business’ internet homepages, titled “Do Not Sell or Share My Personal Information,” to an internet web page that enables a consumer, or a person authorized by the consumer, to opt out of the sale or sharing of the consumer’s personal information.",
+          "extraction_confidence": 100,
+          "predicate_id": "ccpa:s1798.135:pa:pt1:obl:1",
+          "source_chunk_id": "ccpa:s1798.135:pa:pt1",
+          "citation": "CCPA §1798.135(a)(1)",
+          "instrument": "CCPA"
+        }
+      ],
+      "qualifiers": [],
+      "no_obligation_reason": null
+    }
+  }
+]

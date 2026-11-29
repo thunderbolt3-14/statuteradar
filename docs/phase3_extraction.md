@@ -91,12 +91,13 @@ existing predictions file without calling a model.
 
 ### Quality holdout v2 status
 
-A provisional pass gate was agreed before selecting the next holdout: schema validity and evidence
+A provisional pass gate was agreed before selecting the v2 holdout: schema validity and evidence
 grounding must each be at least 0.95, exact obligation F1 must be at least 0.80, and every
-field-level exact-value F1 must be at least 0.75. A new targeted 16-case packet, balanced across
-GDPR, DPDP, DPDP Rules, and CCPA and excluding both prior evaluation sets, has been prepared.
-Its two annotation packets are blank; independent annotation, adjudication, and one run per model
-remain outstanding. No quality-gate result is available yet. See
-`docs/phase3_extraction_metrics.md` for the criteria and packet paths.
+field-level exact-value F1 must be at least 0.75. The targeted 16-case packet was independently
+annotated, adjudicated, and evaluated once per model. Both models passed schema validity (1.000)
+but failed the grounding, obligation-F1, and field-level gates. Qwen's exact obligation F1 was
+0.000; Llama's was 0.027. The gate was not met, and these results do not support downstream legal
+use. Full metrics and artifacts are in `docs/phase3_extraction_metrics.md` and the v2 files under
+`data/`.
 
 Phase 3 is implemented as a research prototype. It is not quality-closed for downstream use.

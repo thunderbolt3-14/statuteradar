@@ -1,0 +1,601 @@
+{
+  "evaluated_split": "test",
+  "overall": {
+    "sample_size": 16,
+    "annotator_count": 2,
+    "schema_valid_rate": 1.0,
+    "evidence_grounding_rate_among_schema_valid": 0.8125,
+    "pipeline_acceptance_rate": 0.625,
+    "outcome_accuracy_among_schema_valid": 1.0,
+    "exact_obligation_prf": {
+      "tp": 1,
+      "fp": 46,
+      "fn": 26,
+      "precision": 0.0213,
+      "recall": 0.037,
+      "f1": 0.027
+    },
+    "field_exact_value_prf": {
+      "modality": {
+        "tp": 19,
+        "fp": 28,
+        "fn": 8,
+        "precision": 0.4043,
+        "recall": 0.7037,
+        "f1": 0.5135
+      },
+      "actor": {
+        "tp": 18,
+        "fp": 29,
+        "fn": 2,
+        "precision": 0.383,
+        "recall": 0.9,
+        "f1": 0.5373
+      },
+      "action": {
+        "tp": 3,
+        "fp": 44,
+        "fn": 24,
+        "precision": 0.0638,
+        "recall": 0.1111,
+        "f1": 0.0811
+      },
+      "data_category": {
+        "tp": 2,
+        "fp": 21,
+        "fn": 4,
+        "precision": 0.087,
+        "recall": 0.3333,
+        "f1": 0.1379
+      },
+      "condition": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "constraint": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "exceptions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "qualifier_kind": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 11,
+        "precision": 0.3333,
+        "recall": 0.0833,
+        "f1": 0.1333
+      },
+      "qualifier_text": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "qualifier_applies_to": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "qualifier_condition": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "field_token_overlap_prf": {
+      "action": {
+        "tp_tokens": 303,
+        "fp_tokens": 690,
+        "fn_tokens": 165,
+        "precision": 0.3051,
+        "recall": 0.6474,
+        "f1": 0.4148
+      },
+      "condition": {
+        "tp_tokens": 0,
+        "fp_tokens": 0,
+        "fn_tokens": 267,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "constraint": {
+        "tp_tokens": 0,
+        "fp_tokens": 0,
+        "fn_tokens": 309,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "exceptions": {
+        "tp_tokens": 0,
+        "fp_tokens": 0,
+        "fn_tokens": 70,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "qualifier_text": {
+        "tp_tokens": 2,
+        "fp_tokens": 45,
+        "fn_tokens": 184,
+        "precision": 0.0426,
+        "recall": 0.0108,
+        "f1": 0.0172
+      },
+      "qualifier_applies_to": {
+        "tp_tokens": 0,
+        "fp_tokens": 0,
+        "fn_tokens": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "qualifier_condition": {
+        "tp_tokens": 0,
+        "fp_tokens": 0,
+        "fn_tokens": 71,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "rejections": {
+      "MissingExplicitActorError": 3,
+      "UngroundedEvidenceError": 3
+    },
+    "per_chunk": [
+      {
+        "chunk_id": "gdpr:art12:p3",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 4 actor does not match the named actor in gdpr:art12:p3: 'controller'"
+      },
+      {
+        "chunk_id": "gdpr:art25:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "gdpr:art7:p3",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "gdpr:art21:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "dpdp:s4:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "dpdp:s8:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "dpdp:s8:p3",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "dpdp:s6:p3",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "dpdp_rules:r3:pta",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 2 evidence quote is not present in dpdp_rules:r3:pta"
+      },
+      {
+        "chunk_id": "dpdp_rules:r4:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 1 actor does not match the named actor in dpdp_rules:r4:p1: 'A person who fulfils the conditions for registration of Consent Managers'"
+      },
+      {
+        "chunk_id": "dpdp_rules:r7:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 2 evidence quote is not present in dpdp_rules:r7:p1"
+      },
+      {
+        "chunk_id": "dpdp_rules:r10:p1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 8 evidence quote is not present in dpdp_rules:r10:p1"
+      },
+      {
+        "chunk_id": "ccpa:s1798.100:pa:pt1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "ccpa:s1798.105:pb",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      },
+      {
+        "chunk_id": "ccpa:s1798.110:pa",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "rejected",
+        "predicted_outcome": "obligations",
+        "error": "obligation 2 actor does not match the named actor in ccpa:s1798.110:pa: 'business'"
+      },
+      {
+        "chunk_id": "ccpa:s1798.135:pa:pt1",
+        "split": "test",
+        "gold_outcome": "obligations",
+        "prediction_status": "accepted",
+        "predicted_outcome": "obligations",
+        "error": null
+      }
+    ]
+  },
+  "splits": {
+    "test": {
+      "sample_size": 16,
+      "annotator_count": 2,
+      "schema_valid_rate": 1.0,
+      "evidence_grounding_rate_among_schema_valid": 0.8125,
+      "pipeline_acceptance_rate": 0.625,
+      "outcome_accuracy_among_schema_valid": 1.0,
+      "exact_obligation_prf": {
+        "tp": 1,
+        "fp": 46,
+        "fn": 26,
+        "precision": 0.0213,
+        "recall": 0.037,
+        "f1": 0.027
+      },
+      "field_exact_value_prf": {
+        "modality": {
+          "tp": 19,
+          "fp": 28,
+          "fn": 8,
+          "precision": 0.4043,
+          "recall": 0.7037,
+          "f1": 0.5135
+        },
+        "actor": {
+          "tp": 18,
+          "fp": 29,
+          "fn": 2,
+          "precision": 0.383,
+          "recall": 0.9,
+          "f1": 0.5373
+        },
+        "action": {
+          "tp": 3,
+          "fp": 44,
+          "fn": 24,
+          "precision": 0.0638,
+          "recall": 0.1111,
+          "f1": 0.0811
+        },
+        "data_category": {
+          "tp": 2,
+          "fp": 21,
+          "fn": 4,
+          "precision": 0.087,
+          "recall": 0.3333,
+          "f1": 0.1379
+        },
+        "condition": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "constraint": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "exceptions": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "qualifier_kind": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 11,
+          "precision": 0.3333,
+          "recall": 0.0833,
+          "f1": 0.1333
+        },
+        "qualifier_text": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "qualifier_applies_to": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "qualifier_condition": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "field_token_overlap_prf": {
+        "action": {
+          "tp_tokens": 303,
+          "fp_tokens": 690,
+          "fn_tokens": 165,
+          "precision": 0.3051,
+          "recall": 0.6474,
+          "f1": 0.4148
+        },
+        "condition": {
+          "tp_tokens": 0,
+          "fp_tokens": 0,
+          "fn_tokens": 267,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "constraint": {
+          "tp_tokens": 0,
+          "fp_tokens": 0,
+          "fn_tokens": 309,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "exceptions": {
+          "tp_tokens": 0,
+          "fp_tokens": 0,
+          "fn_tokens": 70,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "qualifier_text": {
+          "tp_tokens": 2,
+          "fp_tokens": 45,
+          "fn_tokens": 184,
+          "precision": 0.0426,
+          "recall": 0.0108,
+          "f1": 0.0172
+        },
+        "qualifier_applies_to": {
+          "tp_tokens": 0,
+          "fp_tokens": 0,
+          "fn_tokens": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "qualifier_condition": {
+          "tp_tokens": 0,
+          "fp_tokens": 0,
+          "fn_tokens": 71,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "rejections": {
+        "MissingExplicitActorError": 3,
+        "UngroundedEvidenceError": 3
+      },
+      "per_chunk": [
+        {
+          "chunk_id": "gdpr:art12:p3",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 4 actor does not match the named actor in gdpr:art12:p3: 'controller'"
+        },
+        {
+          "chunk_id": "gdpr:art25:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "gdpr:art7:p3",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "gdpr:art21:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "dpdp:s4:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "dpdp:s8:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "dpdp:s8:p3",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "dpdp:s6:p3",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "dpdp_rules:r3:pta",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 2 evidence quote is not present in dpdp_rules:r3:pta"
+        },
+        {
+          "chunk_id": "dpdp_rules:r4:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 1 actor does not match the named actor in dpdp_rules:r4:p1: 'A person who fulfils the conditions for registration of Consent Managers'"
+        },
+        {
+          "chunk_id": "dpdp_rules:r7:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 2 evidence quote is not present in dpdp_rules:r7:p1"
+        },
+        {
+          "chunk_id": "dpdp_rules:r10:p1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 8 evidence quote is not present in dpdp_rules:r10:p1"
+        },
+        {
+          "chunk_id": "ccpa:s1798.100:pa:pt1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "ccpa:s1798.105:pb",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        },
+        {
+          "chunk_id": "ccpa:s1798.110:pa",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "rejected",
+          "predicted_outcome": "obligations",
+          "error": "obligation 2 actor does not match the named actor in ccpa:s1798.110:pa: 'business'"
+        },
+        {
+          "chunk_id": "ccpa:s1798.135:pa:pt1",
+          "split": "test",
+          "gold_outcome": "obligations",
+          "prediction_status": "accepted",
+          "predicted_outcome": "obligations",
+          "error": null
+        }
+      ]
+    }
+  }
+}
