@@ -190,7 +190,7 @@ Artifacts:
 These results consume the fresh holdout. Any prompt or validator changes made after reviewing
 them require a new independently labeled held-out set before another final test score is claimed.
 
-## Phase 3 quality holdout v2 (prepared; evaluation pending)
+## Phase 3 quality holdout v2 results
 
 Before selecting this sample, the project agreed to a provisional quality gate for each model:
 
@@ -200,14 +200,49 @@ Before selecting this sample, the project agreed to a provisional quality gate f
 - Every field-level exact-value F1 reported by the evaluator: at least 0.75.
 
 The new packet contains 16 targeted operative provisions, four each from GDPR, DPDP, DPDP Rules,
-and CCPA. Its manifest and two source-only annotation packets are in
-`data/annotations/phase3_quality_holdout_v2_manifest.json` and
-`data/annotations/phase3_quality_holdout_v2_annotator_{a,b}.csv`. The preparation script excludes
-IDs used in both `data/extraction_eval.json` and `data/extraction_eval_fresh_holdout.json`, and
-checks the source against the canonical annotation packet. The sample is diagnostic and is not a
-statistically representative corpus estimate.
+and CCPA. It excludes IDs used in both earlier evaluation sets. Two annotators labeled the cases
+independently, disagreements were adjudicated, and each model was run once against the same gold
+labels. This targeted sample is diagnostic and is not a statistically representative corpus
+estimate.
 
-Both packets are currently blank. Two annotators must complete them independently, then resolve
-and document disagreements before the adjudicated test labels are built. Do not run either model
-on this sample or use it for extractor tuning before adjudication. No v2 model metrics or gate
-result are available yet.
+| Metric | Gate | Qwen 2.5 3B | Llama 3.2 3B |
+|---|---:|---:|---:|
+| Sample size | 16 | 16 | 16 |
+| Schema-valid rate | ≥0.95 | 1.000 | 1.000 |
+| Evidence-grounding rate | ≥0.95 | 0.750 | 0.8125 |
+| Pipeline acceptance rate | diagnostic | 0.500 | 0.625 |
+| Outcome accuracy among schema-valid | diagnostic | 0.5625 | 1.000 |
+| Exact obligation precision | — | 0.000 | 0.0213 |
+| Exact obligation recall | — | 0.000 | 0.0370 |
+| Exact obligation F1 | ≥0.80 | 0.000 | 0.0270 |
+| Exact modality F1 | ≥0.75 | 0.5455 | 0.5135 |
+| Exact actor F1 | ≥0.75 | 0.6486 | 0.5373 |
+| Exact action F1 | ≥0.75 | 0.0455 | 0.0811 |
+| Exact data-category F1 | ≥0.75 | 0.1429 | 0.1379 |
+| Exact condition F1 | ≥0.75 | 0.000 | 0.000 |
+| Exact constraint F1 | ≥0.75 | 0.000 | 0.000 |
+| Exact exception F1 | ≥0.75 | 0.000 | 0.000 |
+| Exact qualifier-kind F1 | ≥0.75 | 0.1333 | 0.1333 |
+| Exact qualifier-text F1 | ≥0.75 | 0.000 | 0.000 |
+| Exact qualifier-applies-to F1 | ≥0.75 | 0.000 | 0.000 |
+| Exact qualifier-condition F1 | ≥0.75 | 0.000 | 0.000 |
+
+Neither model met the provisional quality gate. Both returned schema-valid JSON for all 16 cases,
+but grounding was below 0.95, exact obligation F1 was far below 0.80, and every reported
+field-level exact F1 was below 0.75. Llama correctly classified outcomes on this sample, but
+substantially over-extracted (TP=1, FP=46, FN=26). Qwen had TP=0, FP=17, FN=27. This is an
+extraction quality failure, not a runtime failure. Phase 3 remains a research prototype and its
+records must not drive legal decisions.
+
+Artifacts:
+
+- Adjudicated labels: `data/extraction_eval_quality_holdout_v2.json`
+- Annotation agreement: `data/annotations/phase3_quality_holdout_v2_agreement.json`
+- Qwen predictions/report: `data/extraction_eval_predictions_qwen_quality_holdout_v2.json`,
+  `data/extraction_eval_report_qwen_quality_holdout_v2.json`
+- Llama predictions/report: `data/extraction_eval_predictions_llama32_quality_holdout_v2.json`,
+  `data/extraction_eval_report_llama32_quality_holdout_v2.json`
+
+This v2 test set is now consumed. Any further prompt or validator changes require a new
+independently labeled holdout before making another test-quality claim. Use development data for
+future iteration and agree on a new sample size with the guide before another final evaluation.
