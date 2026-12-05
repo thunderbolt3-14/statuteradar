@@ -48,19 +48,6 @@ def normalize(raw: str, noise_patterns: tuple[str, ...] = ()) -> str:
         merged.append(pending)
     return "\n".join(merged) + "\n"
 
-    merged: list[str] = []
-    pending = ""
-    for ln in kept:
-        if _LONE_MARKER.match(ln):
-            pending = f"{pending} {ln}".strip()
-            continue
-        if pending:
-            ln, pending = f"{pending} {ln}", ""
-        merged.append(ln)
-    if pending:
-        merged.append(pending)
-    return "\n".join(merged) + "\n"
-
 
 def to_lines(text: str) -> list[Line]:
     lines, pos = [], 0
