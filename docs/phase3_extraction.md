@@ -1,8 +1,9 @@
 # Phase 3: obligation extraction
 
-Status: the extraction implementation and diagnostic evaluation are in place on
-`feat/phase3-extraction`. The measured quality gate remains open: neither tested local model is
-accurate enough for downstream legal-obligation records.
+Status: the extraction implementation and diagnostic evaluations are merged to `main`. The
+latest Phase 3 quality holdout v2 did not meet its provisional quality gate: neither tested local
+model is accurate enough for downstream legal-obligation records. Phase 3 remains a research
+prototype.
 
 ## Implemented
 
@@ -51,19 +52,36 @@ The adjudicated labels, predictions, and reports are saved as
 
 ## Run and score
 
-From Git Bash, run one model at a time:
+For prompt or validator iteration, score only the development split. Do not rerun a consumed test
+holdout for tuning. The commands below use PowerShell from the repository root and run one model
+at a time:
 
-```bash
-cd /c/Projects/statuteradar
-LLM_PROVIDER=ollama OLLAMA_EXTRACTION_MODEL=qwen2.5:3b \
-  venv/Scripts/python.exe scripts/evaluate_extraction.py \
-  --predictions data/extraction_eval_predictions_qwen_16.json \
-  --report data/extraction_eval_report_qwen_16.json
+```powershell
+$env:LLM_PROVIDER = "ollama"
+$env:OLLAMA_EXTRACTION_MODEL = "qwen2.5:3b"
+.venv\Scripts\python.exe scripts\evaluate_extraction.py `
+  --split dev `
+  --predictions data\extraction_eval_predictions_qwen_dev.json `
+  --report data\extraction_eval_report_qwen_dev.json
 ```
 
-Set `OLLAMA_EXTRACTION_MODEL=llama3.2:3b` and use filenames containing `llama32_16` for the
-comparison run. Each model call takes roughly a minute on the current laptop. `--reuse` scores an
-existing predictions file without calling a model.
+For Llama, set `$env:OLLAMA_EXTRACTION_MODEL = "llama3.2:3b"` and use the corresponding
+`llama32_dev` prediction and report filenames. Each model call takes roughly a minute on the
+current laptop.
+
+To reproduce a completed holdout report without calling a model, pass its saved predictions and
+`--reuse`. For example:
+
+```powershell
+.venv\Scripts\python.exe scripts\evaluate_extraction.py `
+  --gold data\extraction_eval_quality_holdout_v2.json `
+  --predictions data\extraction_eval_predictions_qwen_quality_holdout_v2.json `
+  --report "$env:TEMP\statuteradar-qwen-v2-report.json" `
+  --reuse
+```
+
+The completed v2 holdout is for reporting only. Use development data for future changes and
+collect a new independently labeled holdout before making another final quality claim.
 
 ## What remains before quality closeout
 
