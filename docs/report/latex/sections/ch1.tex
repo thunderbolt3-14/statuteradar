@@ -1,0 +1,82 @@
+\chapter{Introduction}
+
+\section{Background}
+
+A company that sells to Europeans, Indians and Californians holds one database under three laws. The GDPR regulates the processing of personal data in the European Union [1]. The Digital Personal Data Protection Act 2023, read with the DPDP Rules 2025, regulates the same processing in India [2], [3]. The CCPA, as amended by the CPRA, regulates it for California residents [4]. Each instrument is written to be read by a person. None is written to be compared with the others.
+
+Compliance work is therefore still done by reading. A compliance officer reads a provision, reads a second provision, and decides whether one policy can satisfy both. The difficult case is not vocabulary; it is direction. One duty sets an upper bound: personal data must be erased without undue delay when the purpose is served. Another sets a lower bound: some categories must be retained for a minimum period. The two bounds can leave no shared value, and then no policy satisfies both laws.
+
+The same shape appears in other variables. One law sets a minimum age for children's consent; another sets a different minimum. These are small pieces of arithmetic inside large pieces of prose, and they are exactly the step that a language model performs fluently and wrongly.
+
+\section{Overview of the Project}
+
+StatuteRadar (software version 1.0.0, report schema version 1.0.0) is a prototype that does that arithmetic in a fixed order. It ingests four instruments into 2,163 offset-verified chunks. It extracts 2,040 predicates from those chunks with a local 3B model, offline, one provision per call, and rejects any row whose evidence quote is not an exact substring of the chunk. It retrieves provision pairs with a dense index and a lexical index fused by reciprocal rank fusion. It decides each applicable pair with a two-rule interval engine that writes a proof, and it serves one screen that shows both citations, both verbatim quotes and the arithmetic. A report downloads as JSON or prints.
+
+\begin{table}[H]
+\centering
+\small
+\caption{The five layers of the system. Only extraction uses a model, and it runs before any request is served.}\label{tab:ch1-1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.60cm}>{\raggedright\arraybackslash}p{11.52cm}>{\raggedright\arraybackslash}p{2.34cm}}
+\toprule
+Layer & What it does & Deterministic? \\
+\midrule
+Ingest and chunk & Fetch four instruments, record URL, date and SHA-256, parse into section-aware chunks with citation headers & Yes \\
+Retrieval & Chroma dense (MiniLM 384-d) plus Okapi BM25, fused by RRF (k = 60) & Yes \\
+Extraction & One provision per call, temperature 0, frozen JSON schema, exact-substring grounding & Offline run, cached \\
+Reasoning & Applicability filter, then interval intersection with a written proof & Yes \\
+Report & FastAPI /api/analyse, cited findings, JSON export, review flag & Yes --- no model at request \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The input is a structured profile: data categories, purposes, declared retention days, user regions and a children's-data flag. There are no documents, no free text and no personal data in the input. The output is a set of findings, each with a verdict (CONFLICT, COMPATIBLE or INDEPENDENT), two citations, two verbatim quotes, the proof steps, a confidence band and a human-review flag.
+
+\section{Motivation}
+
+Two measurements motivate the design. First, given the exact two provisions, the same 3B model asked for a direct verdict scores 24.1\% F1 over 31 labelled findings in our own baseline run (Section 5.2). Second, embedding similarity with a frozen threshold scores 75.9\%. Both are far below the 100.0\% the symbolic layer reaches on the same set. The interesting number is the second one, because a similarity score looks convincing and still cannot see the variable the question is about: it never sees the declared retention. It must give the same verdict to an organisation that keeps contact data for 180 days and to one that keeps it for 365 days, while the golden set expects opposite verdicts for that pair.
+
+Regulated work adds three requirements that a fluent answer cannot meet. A finding must cite the statute, so a reviewer can check it. A decision must be reproducible, so two runs of the same profile agree byte for byte. And a decision must show its steps, so a reviewer can disagree at a named step. These are design requirements, not polish. They are the reason a symbolic layer sits under the model.
+
+The work also supports public access to legal information, SDG indicator 16.10.2: it turns three statute books into a citation-linked, machine-readable corpus and publishes the method together with its measured limits, so a small team can see why two duties collide without a commercial compliance platform [18].
+
+\section{Problem Statement}
+
+Given a structured processing profile P and the predicate set E extracted from the four instruments, decide for every applicable pair of provisions (a, b) whether one policy can satisfy both, and show the arithmetic that proves the answer.
+
+The anchor case: a profile declares 180 days of retention for contact details. GDPR Article 17(1)(a) gives the data subject a right to erasure without undue delay [1]; the DPDP Rules 2025, rule 8(3) requires a Data Fiduciary to retain personal data for a minimum of one year [3]. Erasure is an upper bound h = 180 on retention; the floor is f = 365. The admissible interval [f, h] is empty, so no retention period satisfies both duties and the verdict is CONFLICT. When the same profile declares 365 days, the interval [365, 365] is not empty and the verdict is COMPATIBLE. Nothing about the two sentences changed; only the declared number did.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Input, output, guarantee and scope of the decision problem.}\label{tab:ch1-2}
+\begin{tabular}{>{\centering\arraybackslash}p{1.60cm}>{\raggedright\arraybackslash}p{13.98cm}}
+\toprule
+Element & Definition \\
+\midrule
+Input & Data categories and purposes; declared retention days per category; regions (EU / India / US); children's-data flag. No documents, no free text, no PII. \\
+Output & CONFLICT (no shared policy exists), COMPATIBLE (the stricter rule suffices), INDEPENDENT (the laws do not meet), with verbatim citations, proof steps and a review flag. \\
+Guarantee & Every quote is an exact substring of its chunk; the same profile gives the same report; no model is called at request time; the schema rejects email addresses; the not-legal-advice notice is always shown. \\
+Out of scope & Contracts, sectoral regulators, per-record reasoning, free-text questions, and any advice about the law. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Scope is fixed in a written contract before results are reported: three jurisdictions, two implemented rules, one structured profile. Anything outside the MUST and SHOULD obligations of the three instruments is refused with a pointer to that contract rather than guessed. Cross-border transfer was modelled and did not produce a conflict on this corpus, because the GDPR safeguards satisfy the conditional Indian permission; the engine reports COMPATIBLE and the report says so.
+
+\section{Objectives of the Project}
+
+The project has three objectives, and each one names the artefact that proves it.
+
+\begin{itemize}
+  \item \noindent\textbf{O1 --- Build a reproducible corpus and retrieve provisions.} Four instruments, 2,163 offset-verified and SHA-256-checked chunks; dense MiniLM plus Okapi BM25 fused by RRF, ablated on 25 queries frozen before any retrieval code ran.
+  \item \noindent\textbf{O2 --- Extract grounded predicates and decide with a proof.} 2,040 predicates, each quote re-checked as an exact substring; two interval rules that decide every applicable pair and write the steps.
+  \item \noindent\textbf{O3 --- Measure honestly and expose a one-screen report.} 17-case golden set against two baselines scored by the same function; a FastAPI surface that cites verbatim text and exports JSON.
+\end{itemize}
+
+\section{Summary}
+
+The prototype separates reading from deciding. A model reads each provision once and writes a structured predicate with a quote. A deterministic engine then compares numbers. Because the deciding step is arithmetic, it can be tested, reproduced and explained, and because the reading step is separate, its quality can be measured on its own and reported as a gap where it is weak.
+
+\section{Organisation of the Report}
+
+Chapter 2 reviews the work this project builds on and states the gap. Chapter 3 gives the data design and the four diagrams. Chapter 4 gives the implementation, the test cases and the experimental setup. Chapter 5 reports the results with the baselines and the limitations. Chapter 6 concludes and lists future work. The appendices hold abbreviations, the SDG mapping, the Complex Engineering Problem self-assessment, and the places reserved for publications and the plagiarism report.

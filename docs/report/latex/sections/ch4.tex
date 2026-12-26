@@ -1,0 +1,87 @@
+\chapter{Implementation and Experimental Setup}
+
+\section{Test Cases}
+
+Two kinds of test exist. The first kind is a unit and integration suite run by pytest, which covers the schema validators, both engine rules, the fusion function, the scorer and the API contract; continuous integration runs that suite and a formatting check on Python 3.12 for every push. The second kind is the golden set: profiles with written expectations, scored as a whole, which is what Section 5 reports. The eight cases below are the ones the demonstration walks through; the full set is 17.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Representative golden cases. The two silent cases matter: the engine must stay quiet where the laws do not meet, and it does.}\label{tab:ch4-1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.74cm}>{\centering\arraybackslash}p{1.90cm}>{\raggedright\arraybackslash}p{4.51cm}>{\centering\arraybackslash}p{1.90cm}>{\centering\arraybackslash}p{1.90cm}}
+\toprule
+Golden case & Split & Expected & Found & Result \\
+\midrule
+anchor\_\allowbreak{}contact\_\allowbreak{}180d & dev & CONFLICT + COMPATIBLE & 2 & exact \\
+traffic\_\allowbreak{}at\_\allowbreak{}floor\_\allowbreak{}365d & dev & 2 COMPATIBLE & 2 & exact \\
+children\_\allowbreak{}dpdp\_\allowbreak{}vs\_\allowbreak{}ccpa & dev & 3 COMPATIBLE & 3 & exact \\
+multi\_\allowbreak{}category\_\allowbreak{}mixed & test & 1 CONFLICT + 3 COMPATIBLE & 4 & exact \\
+boundary\_\allowbreak{}364d & test & CONFLICT + COMPATIBLE & 2 & exact \\
+children\_\allowbreak{}gdpr\_\allowbreak{}vs\_\allowbreak{}ccpa & test & 1 COMPATIBLE & 1 & exact \\
+eu\_\allowbreak{}only\_\allowbreak{}180d & test & silent (no finding) & 0 & exact \\
+undeclared\_\allowbreak{}retention & dev & silent (no finding) & 0 & exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corpus has its own tests, and they are mechanical rather than statistical. Each row is parsed again from disk and checked against the schema, its hash, its offsets and its quote. All seven checks pass with zero failures, which is a precondition for any claim about reasoning: if a quote did not match its chunk, the engine would be deciding over text that no longer exists.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Corpus verification. Run by scripts/verify\_corpus.py.}\label{tab:ch4-2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{9.51cm}>{\centering\arraybackslash}p{2.93cm}>{\centering\arraybackslash}p{2.93cm}}
+\toprule
+Verification check & Rows & Failed \\
+\midrule
+chunk rows parse and hash & 2,163 & 0 \\
+parses as frozen Predicate & 2,040 & 0 \\
+predicate\_\allowbreak{}id unique & 2,040 & 0 \\
+chunk\_\allowbreak{}id resolves & 2,040 & 0 \\
+law / citation match chunk & 2,040 & 0 \\
+evidence quote is substring & 2,040 & 0 \\
+stored offsets land on quote & 2,040 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data Set and Experimental Setup}
+
+The corpus holds four instruments: the GDPR, the DPDP Act 2023, the DPDP Rules 2025 and the CCPA as amended by the CPRA. Raw statute files are not committed; SOURCES.md records the URL, the retrieval date and the SHA-256 of each file, and the ingest script refuses to parse a file whose hash no longer matches. Parsing was written for the traps in these sources: the DPDP documents interleave a Hindi margin column, and the California portal rejects scripted requests, so that page was saved by hand and hashed.
+
+The corpus splits into 2,163 chunks of at most 200 tokens, each with its citation header and character span. Extraction produced 2,040 predicates: 1,902 from prompt version 1.1, 131 from version 1.0 and 7 hand-curated rows that the golden set depends on. Coverage is therefore 2,040 of 2,163 chunks, or 94.3\%, with 123 chunks still uncovered. That number is reported as an open item, not rounded up.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Environment and data. Everything ran on one CPU-only machine.}\label{tab:ch4-3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.29cm}>{\raggedright\arraybackslash}p{13.29cm}}
+\toprule
+Layer & Configuration \\
+\midrule
+Hardware & Consumer laptop, CPU only (no GPU), Windows 11 \\
+Language and runtime & Python 3.12; FastAPI and Uvicorn; ChromaDB [19]; rank\_\allowbreak{}bm25 \\
+Extraction model & qwen2.5:3b [20] through Ollama, temperature 0, num\_\allowbreak{}predict 512, disk cache keyed by prompt hash \\
+Embeddings & all-MiniLM-L6-v2 (384-d, ONNX) [12] for the index; nomic-embed-text (768-d) for the similarity baseline \\
+Corpus & 4 instruments to 2,163 offset-verified chunks \\
+Predicates & 2,040 rows; every quote re-grounded \\
+Evaluation & 17 golden cases (10 dev / 7 test), 31 labelled findings; precision, recall, F1 and exact-case count \\
+Baselines & B1: same model asked for a verdict. B2: embedding similarity with a frozen threshold \\
+Index build time & 310 seconds on the same laptop \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The protocol was frozen before results were seen. Twenty-five retrieval queries were written and labelled before any retrieval code ran. The golden labels were written and archived before adjudication, and 15 of the 31 findings were added on 2026-12-01 while the engine stayed unchanged; the pre-adjudication measurement is kept in the repository so the difference between labelling work and reasoning work is visible. The engine, B1 and B2 are scored by one function on the same candidate pairs. B2's threshold was chosen on the development half only and applied unchanged to the test half. No model is called while a report is produced.
+
+The pipeline is reproducible with five commands, in this order: ingest the corpus, build the index, extract predicates, verify the corpus, run the evaluation. The extraction step is cached, so evaluation does not need to regenerate 2,040 rows and does not need a working model server.
+
+python scripts/ingest\_corpus.py
+
+python scripts/build\_index.py
+
+python scripts/extract\_predicates.py
+
+python scripts/verify\_corpus.py
+
+python scripts/run\_eval.py

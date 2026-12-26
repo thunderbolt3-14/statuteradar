@@ -1,22 +1,41 @@
-venv/
+# ---- Python ----
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- secrets ----
 .env
-data/chroma_db/
-data/raw/**/*.pdf
-data/raw/**/*.txt
-!data/raw/**/SOURCES.md
-frontend/node_modules/
-frontend/dist/
+.env.*
+!.env.example
+
+# ---- raw law files are NEVER committed (provenance lives in SOURCES.md) ----
+# The manifest IS committed: it is the provenance record the ingest script
+# verifies against. Only the statute files themselves are ignored.
+data/raw/*
+!data/raw/manifest.json
+!data/raw/.gitkeep
+
+# ---- generated artefacts ----
+var/
+data/processed/uploaded/
+*.sqlite3
+*.db
+chroma/
+llm_cache/
+
+# ---- frontend ----
+web/node_modules/
+web/dist/
+web/.vite/
+*.local
+
+# ---- OS / editor ----
 .DS_Store
-.vscode/
-# raw HTML sources stay local too; provenance goes in SOURCES.md
-data/raw/**/*.html
-.python/
-# Keep individual annotator submissions and adjudication worksheets local.
-data/annotations/annotation_packet_filled_*.csv
-data/annotations/annotation_packet_rahul.csv
-data/annotations/annotation_adjudication.csv
-data/annotations/annotation_disagreements.csv
+Thumbs.db
+.idea/

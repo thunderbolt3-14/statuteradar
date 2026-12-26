@@ -1,0 +1,455 @@
+% ---------------------------------------------------------------------------
+% StatuteRadar - Mini Project (BCS506) report
+% Format: BE_CSE_03_MiniProject.pdf (VTU / BMSIT&M, Dept. of CSE)
+%
+% Build (from this directory):
+%   pdflatex -interaction=nonstopmode main.tex
+%   pdflatex -interaction=nonstopmode main.tex     % second run builds the TOC
+%     or: latexmk -pdf main.tex
+%
+% The body chapters are generated from the Word report by
+%   ../../var/build_report_latex.py
+% do not edit sections/*.tex by hand; edit the .docx builder and re-run.
+% ---------------------------------------------------------------------------
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[left=3.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}{../../results/}}
+
+% ------------------------------------------------------------------ layout --
+\onehalfspacing
+\tolerance=2000
+\emergencystretch=2em
+\raggedbottom
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{2pt}
+\setlength{\arrayrulewidth}{0.4pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.06}
+% tighter gaps around floats and lists keep the page count down
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+\setlist[itemize]{itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlist[enumerate]{itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlength{\headheight}{14pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\titleformat{\chapter}[display]
+  {\centering\normalfont\bfseries}
+  {\MakeUppercase{\chaptertitlename}~\thechapter}
+  {6pt}
+  {\large}
+\titlespacing*{\chapter}{0pt}{-20pt}{12pt}
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% ------------------------------------------------------------ page headers --
+\pagestyle{fancy}
+\fancyhf{}
+% running head carries the report title, as in the department example
+\newcommand{\reportrunninghead}{StatuteRadar: Cross-Jurisdictional Regulatory Conflict
+  Detection for Data Flows}
+\fancyhead[L]{\scriptsize\itshape\reportrunninghead}
+\fancyhead[R]{}
+\fancyfoot[L]{\scriptsize Dept. of CSE, BMSITM}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancyfoot[R]{\scriptsize 2026-2027}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{}
+
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\scriptsize Dept. of CSE, BMSITM}%
+  \fancyfoot[C]{\scriptsize\thepage}%
+  \fancyfoot[R]{\scriptsize 2026-2027}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\scriptsize\itshape\reportrunninghead}%
+  \fancyhead[R]{}%
+  \fancyfoot[L]{\scriptsize Dept. of CSE, BMSITM}%
+  \fancyfoot[C]{\scriptsize\thepage}%
+  \fancyfoot[R]{\scriptsize 2026-2027}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+}
+
+% --------------------------------------------------------------- front matter --
+\newcommand{\fronthead}[1]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \begin{center}{\bfseries\large #1}\end{center}%
+  \vspace{0.4em}%
+}
+
+% same, but keeps the roman page number in the footer (i, ii, iii)
+\newcommand{\frontheadnum}[1]{%
+  \clearpage
+  \thispagestyle{frontmatter}%
+  \begin{center}{\bfseries\large #1}\end{center}%
+  \vspace{0.4em}%
+}
+
+% ---------------------------------------------------------------- back matter --
+\newif\ifappendixmode
+\newcommand{\backmatterchapter}[1]{%
+  \clearpage
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{}%
+  \thispagestyle{plain}%
+}
+
+\newcommand{\appendixstart}[1]{%
+  \clearpage
+  \ifappendixmode\else\appendix\setcounter{chapter}{0}\appendixmodetrue\fi
+  \refstepcounter{chapter}%
+  \markboth{Appendix \thechapter}{}%
+  \begin{center}
+    {\bfseries\large APPENDIX \thechapter}\\[0.3em]
+  \end{center}
+}
+
+\newcommand{\appendixsubtitle}[1]{%
+  \begin{center}{\bfseries #1}\end{center}%
+  \addcontentsline{toc}{chapter}{Appendix \thechapter: #1}%
+  \vspace{-0.4em}%
+}
+
+% ------------------------------------------------------------------- meta ----
+\newcommand{\projecttitle}{StatuteRadar}
+\newcommand{\projectsubtitle}{Cross-Jurisdictional Regulatory Conflict Detection for Data Flows}
+\newcommand{\reportyear}{2026-2027}
+
+\begin{document}
+
+% =============================================================== TITLE PAGE ==
+% Double-line border around the page, as in the department template.
+\begin{titlepage}
+\thispagestyle{empty}%
+\centering
+\setlength{\fboxsep}{0pt}%
+\setlength{\fboxrule}{1.2pt}%
+\noindent\fbox{%
+  \begin{minipage}[c][\textheight][c]{\dimexpr\textwidth-2\fboxrule\relax}
+    \centering
+    \setlength{\fboxsep}{9pt}%
+    \setlength{\fboxrule}{0.4pt}%
+    \fbox{%
+      \begin{minipage}[c][\dimexpr\textheight-2\fboxsep-2\fboxrule-2.4pt\relax][c]%
+        {\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        \centering
+        {\bfseries\fontsize{15}{18}\selectfont
+          VISVESVARAYA TECHNOLOGICAL UNIVERSITY}\\[0.4em]
+        {\small ``JNANA SANGAMA'' Belagavi, Karnataka -- 590 018, INDIA}\\[0.9em]
+        {\bfseries\large MINI PROJECT (BCS506)}\\[0.4em]
+        {\normalsize Report on}\\[0.75em]
+        {\bfseries\fontsize{22}{26}\selectfont ``\projecttitle''}\\[0.45em]
+        {\bfseries\fontsize{14}{17}\selectfont \projectsubtitle}\\[0.9em]
+        {\small Submitted in partial fulfillment of the requirements for the
+          conferment of degree of}\\[0.3em]
+        {\bfseries BACHELOR OF ENGINEERING}\\[0.25em]
+        {\small in}\\[0.25em]
+        {\bfseries COMPUTER SCIENCE \& ENGINEERING}\\[0.9em]
+        {\small Submitted by}\\[0.45em]
+        \begin{tabular}{@{}ll@{}}
+          R Dhrutvan Reddy & 1TE24CS240 \\
+          L Daneswaran Nagasai & 1TE24CS150 \\
+          Rahul A M & 1TD24CS215 \\
+          Rahul V & 1BY24CS332 \\
+        \end{tabular}\\[0.8em]
+        {\small Under the Guidance of}\\[0.35em]
+        {\bfseries Asst. Prof. Vaishak Kuchinad}\\[0.2em]
+        {\small Assistant Professor, Department of CSE}\\[0.9em]
+        {\bfseries DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\\[0.2em]
+        {\bfseries BMS INSTITUTE OF TECHNOLOGY AND MANAGEMENT}\\[0.2em]
+        {\small (An autonomous institution under VTU)}\\[0.05em]
+        {\scriptsize (Accredited by NAAC)}\\[0.05em]
+        {\scriptsize (Approved by AICTE, New Delhi \& Affiliated to VTU,
+          Belagavi)}\\[0.1em]
+        {\scriptsize Doddaballapura Main Road, Avalahalli, Yelahanka,
+          Bengaluru -- 560119.}\\[0.7em]
+        {\bfseries \reportyear}
+      \end{minipage}}%
+  \end{minipage}}%
+\end{titlepage}
+
+% ============================================================== CERTIFICATE ==
+\thispagestyle{empty}
+\begin{center}
+{\bfseries VISVESVARAYA TECHNOLOGICAL UNIVERSITY}\\
+{\small Jnana Sangama, Belagavi -- 590018}\\[0.4em]
+{\bfseries BMS INSTITUTE OF TECHNOLOGY AND MANAGEMENT}\\
+{\scriptsize (An Autonomous Institute under VTU) \quad (Accredited by NAAC)}\\
+{\scriptsize (Approved by AICTE, New Delhi \& Affiliated to VTU, Belagavi)}\\
+{\scriptsize Doddaballapura Main Road, Avalahalli, Yelahanka, Bengaluru -- 560119}\\[1.0em]
+{\bfseries\large CERTIFICATE}\\[0.8em]
+\end{center}
+
+\noindent This is to certify that the project entitled \textbf{``\projecttitle:
+\projectsubtitle''} is a bonafide work carried out by R Dhrutvan Reddy
+(1TE24CS240), L Daneswaran Nagasai (1TE24CS150), Rahul A M (1TD24CS215) and
+Rahul V (1BY24CS332) in partial fulfilment for the award of BACHELOR OF
+ENGINEERING in COMPUTER SCIENCE AND ENGINEERING of the Visvesvaraya
+Technological University, Belagavi, during the year \reportyear. It is certified
+that all corrections and suggestions indicated for internal assessment have been
+incorporated in the report. The project report has been approved as it satisfies
+the academic requirements in respect of the work prescribed for the B.E. degree.
+
+\vspace{0.5cm}
+\noindent
+\begin{tabular}{@{}p{7.4cm}p{7.4cm}@{}}
+\textbf{Signature of the Guide} & \textbf{Associate Head} \\[1.4cm]
+Asst. Prof. Vaishak Kuchinad & Dept. of CSE \\
+Assistant Professor, Dept. of CSE & BMSIT\&M, Bengaluru \\
+BMSIT\&M, Bengaluru & \\[0.5cm]
+\textbf{HOD, CSE} & \textbf{Principal} \\[1.0cm]
+Dept. of CSE & BMSIT\&M, Bengaluru \\
+BMSIT\&M, Bengaluru & \\
+\end{tabular}
+
+\vspace{0.7cm}
+\noindent
+\begin{tabular}{@{}p{7.4cm}p{7.4cm}@{}}
+\textbf{External Viva-Voce} & \\[0.3cm]
+Name of the Examiners & Signature with Date \\[0.3cm]
+1. \dotfill & \dotfill \\[0.2cm]
+2. \dotfill & \dotfill \\
+\end{tabular}
+
+% ================================================== INSTITUTE VISION/MISSION =
+\fronthead{INSTITUTE VISION}
+\noindent To emerge as one of the finest technical institutions of higher
+learning, to develop engineering professionals who are technically competent,
+ethical and environment friendly for betterment of the society.
+
+\vspace{0.8em}
+\begin{center}{\bfseries INSTITUTE MISSION}\end{center}
+\noindent Accomplish stimulating learning environment through high quality
+academic instruction, innovation and industry--institute interface.
+
+\vspace{0.8em}
+\begin{center}{\bfseries DEPARTMENT VISION}\end{center}
+\noindent To be a centre of excellence in Computer Science and Engineering
+education and research, nurturing technically competent, ethically responsible,
+and socially conscious professionals to meet global challenges and drive
+sustainable innovation.
+
+\vspace{0.8em}
+\begin{center}{\bfseries DEPARTMENT MISSION}\end{center}
+\begin{description}[leftmargin=1.4cm,style=nextline,itemsep=2pt]
+  \item[M1.] To impart quality education in Computer Science and Engineering by
+        integrating fundamental knowledge with emerging technologies and industry
+        practices.
+  \item[M2.] To foster innovation, problem-solving, and research aptitude through a
+        curriculum enriched with project-based learning, professional activities, and
+        collaborative initiatives.
+  \item[M3.] To develop graduates with strong ethical values, leadership qualities,
+        and a commitment to lifelong learning through co-curricular and extra
+        curricular activities.
+\end{description}
+
+% ============================================================== PEO / PSO / PO
+\fronthead{PROGRAM EDUCATIONAL OBJECTIVES}
+\begin{description}[leftmargin=1.6cm,style=nextline,itemsep=4pt]
+  \item[PEO 1 -- Professional Excellence] Pursue successful careers in industry,
+        academia, and entrepreneurship by applying the foundational knowledge of
+        Information Science and Engineering with professional competence.
+  \item[PEO 2 -- Higher Education and Lifelong Learning] Engage in higher studies,
+        research, or professional development programs, demonstrating a commitment to
+        lifelong learning in a rapidly evolving technological landscape.
+  \item[PEO 3 -- Ethics and Social Responsibility] Exhibit ethical behaviour, effective
+        communication, teamwork, and leadership qualities, with a strong sense of
+        responsibility toward society and the environment.
+\end{description}
+
+\vspace{0.6em}
+\begin{center}{\bfseries PROGRAM SPECIFIC OUTCOMES}\end{center}
+\begin{description}[leftmargin=1.4cm,style=nextline,itemsep=2pt]
+  \item[PSO 1] Apply theoretical foundations, algorithmic principles and software
+        engineering practices to develop efficient and scalable IT solutions.
+  \item[PSO 2] Design effective systems by leveraging principles of computing and
+        communication technologies.
+\end{description}
+
+\fronthead{PROGRAM OUTCOMES}
+{\small
+\begin{description}[leftmargin=1.4cm,style=nextline,itemsep=1pt]
+  \item[PO 1] Engineering Knowledge: apply knowledge of mathematics, natural science,
+        computing, engineering fundamentals and an engineering specialization as
+        specified in WK1 to WK4 to develop a solution to complex engineering problems.
+  \item[PO 2] Problem Analysis: identify, formulate, review research literature and
+        analyse complex engineering problems, reaching substantiated conclusions with
+        consideration for sustainable development (WK1 to WK4).
+  \item[PO 3] Design/Development of Solutions: design creative solutions for complex
+        engineering problems and design/develop systems, components or processes to meet
+        identified needs, with consideration for public health and safety, whole-life
+        cost, net zero carbon, culture, society and environment (WK5).
+  \item[PO 4] Conduct Investigations of Complex Problems: use research-based knowledge,
+        including design of experiments, modelling, analysis and interpretation of data,
+        to provide valid conclusions (WK8).
+  \item[PO 5] Engineering Tool Usage: create, select and apply appropriate techniques,
+        resources and modern engineering and IT tools, including prediction and
+        modelling, and recognise their limitations (WK2 and WK6).
+  \item[PO 6] The Engineer and The World: analyse and evaluate societal and
+        environmental aspects of complex engineering problems, with reference to
+        economy, health, safety, legal framework, culture and environment
+        (WK1, WK5 and WK7).
+  \item[PO 7] Ethics: apply ethical principles and commit to professional ethics, human
+        values, diversity and inclusion; adhere to national and international laws (WK9).
+  \item[PO 8] Individual and Collaborative Team Work: function effectively as an
+        individual, and as a member or leader in diverse and multi-disciplinary teams.
+  \item[PO 9] Communication: communicate effectively and inclusively within the
+        engineering community and society, comprehend and write effective reports and
+        design documentation, and make effective presentations.
+  \item[PO 10] Project Management and Finance: apply knowledge of engineering management
+        principles and economic decision-making to manage projects in multi-disciplinary
+        environments.
+  \item[PO 11] Life-Long Learning: recognise the need for, and have the preparation and
+        ability for independent and life-long learning, adaptability to new and emerging
+        technologies, and critical thinking (WK8).
+\end{description}
+}
+
+% =========================================================== ACKNOWLEDGEMENT ==
+\clearpage
+\pagenumbering{roman}
+\frontheadnum{ACKNOWLEDGEMENT}
+We are grateful to the Department of Computer Science and Engineering, BMS
+Institute of Technology and Management, for the structure that made this work
+possible, and to our guide, Asst. Prof. Vaishak Kuchinad, for pushing us to
+replace every claim we could not measure with the measurement itself.
+
+We thank the Head of the Department and the Project Review Committee for the
+questions at Review 1 that changed the design: the symbolic layer exists because
+the committee asked what happens when the model is wrong.
+
+We thank the maintainers of the open-source tools we depend on: FastAPI,
+ChromaDB, rank\_bm25, sentence-transformers, Ollama and the Qwen team. The
+statute text we work on belongs to the European Union, the Government of India
+and the State of California.
+
+\vspace{1.6em}
+\noindent\textbf{R Dhrutvan Reddy, L Daneswaran Nagasai, Rahul A M, Rahul V}
+
+% ============================================================== DECLARATION ==
+\frontheadnum{DECLARATION}
+We hereby declare that the mini project report entitled ``\projecttitle:
+\projectsubtitle'', submitted to the Department of Computer Science and
+Engineering, BMS Institute of Technology and Management, Bengaluru, in partial
+fulfilment of the course requirements for the award of the degree of Bachelor of
+Engineering in Computer Science and Engineering of Visvesvaraya Technological
+University, Belagavi, during the academic year \reportyear, is a record of
+original work done by us under the guidance of Asst. Prof. Vaishak Kuchinad,
+Assistant Professor, Department of CSE. The matter embodied in this report has
+not been submitted to any other university or institution for the award of any
+other academic degree.
+
+\vspace{0.6em}
+\noindent\textit{The prototype described here reads statute text and reports
+arithmetic about it. It does not give legal advice, and every finding it produces
+is marked for review by a qualified lawyer.}
+
+\vspace{1.2em}
+\noindent
+\begin{tabular}{@{}m{2.3cm}m{5.3cm}m{3.8cm}m{3.4cm}@{}}
+\textbf{Affix photo} & \textbf{Name} & \textbf{USN} & \textbf{Signature} \\[0.2cm]
+\fbox{\rule{0pt}{1.7cm}\rule{1.8cm}{0pt}} & R Dhrutvan Reddy & 1TE24CS240 &
+  \rule{2.9cm}{0.4pt} \\[0.35cm]
+\fbox{\rule{0pt}{1.7cm}\rule{1.8cm}{0pt}} & L Daneswaran Nagasai & 1TE24CS150 &
+  \rule{2.9cm}{0.4pt} \\[0.35cm]
+\fbox{\rule{0pt}{1.7cm}\rule{1.8cm}{0pt}} & Rahul A M & 1TD24CS215 &
+  \rule{2.9cm}{0.4pt} \\[0.35cm]
+\fbox{\rule{0pt}{1.7cm}\rule{1.8cm}{0pt}} & Rahul V & 1BY24CS332 &
+  \rule{2.9cm}{0.4pt} \\
+\end{tabular}
+
+% ================================================================= ABSTRACT ==
+\frontheadnum{ABSTRACT}
+Three data-protection regimes bind the same organisation at the same time: the
+GDPR in the European Union, the Digital Personal Data Protection Act 2023 with
+its 2025 Rules in India, and the CCPA/CPRA in California. Two obligations that
+read alike can demand retention periods that cannot both be satisfied, for
+example a 180-day erasure policy against a 365-day statutory floor. This report
+describes StatuteRadar, a prototype that turns 2,163 statute chunks into 2,040
+schema-constrained predicates, each with a quote that is checked as an exact
+substring of its source, and then decides every applicable pair with a
+deterministic interval engine that writes a proof. The language model is used
+once, offline, to read provisions; it never decides a conflict and no model is
+called while a request is served.
+
+On 17 golden cases with 31 labelled findings the engine scores 100.0\% precision,
+recall and F1 and matches all 17 cases, against 24.1\% F1 for the same model
+asked for a direct verdict and 75.9\% for embedding similarity with a frozen
+threshold. Corpus verification reports 0 failures across seven checks. The claim
+is narrow: this is agreement with written expectations on a small synthetic set,
+68.1\% F1 before adjudication, not a claim about the law. The report also states
+what is not measured: calibration, inter-annotator agreement, a field-level gold
+set for the full corpus, and a cross-encoder re-ranker. The system is decision
+support; every finding carries verbatim statute text, the arithmetic that
+produced it, and a human-review flag.
+
+\vspace{0.6em}
+\noindent\textit{Keywords: regulatory conflict detection, GDPR, DPDP Act 2023,
+CCPA/CPRA, hybrid retrieval, grounded extraction, interval reasoning,
+neuro-symbolic systems, reproducible evaluation.}
+
+% ========================================================= CONTENTS / LISTS ==
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+
+% Lists use the department column headings "Sl. No. | Caption | Pg. No."
+\makeatletter
+\newcommand{\listheadrow}{%
+  \noindent\textbf{Sl. No.}\hfill\textbf{Caption}\hfill\textbf{Pg. No.}\par
+  \vspace{2pt}\hrule\vspace{4pt}}
+\renewcommand{\listoffigures}{%
+  \chapter*{\listfigurename}\listheadrow\@starttoc{lof}}
+\renewcommand{\listoftables}{%
+  \chapter*{\listtablename}\listheadrow\@starttoc{lot}}
+\makeatother
+
+\pagestyle{frontmatter}
+\tableofcontents
+\listoffigures
+\listoftables
+\pagestyle{fancy}
+
+% ==================================================================== BODY ==
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/ch1}
+\input{sections/ch2}
+\input{sections/ch3}
+\input{sections/ch4}
+\input{sections/ch5}
+\input{sections/ch6}
+\input{sections/back}
+
+\end{document}

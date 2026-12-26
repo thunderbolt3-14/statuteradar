@@ -1,0 +1,141 @@
+\chapter{Proposed Methodology and System Design}
+
+\section{Database Design}
+
+The system keeps no relational database. Its durable state is a set of immutable artefacts on disk, each written by one script and validated by one schema. The choice follows from the requirements: a finding must be reproducible, so the input to the reasoning step must be a file with a hash and not a table that can change under a query. Every artefact is append-only, diffable and readable without a server, which also keeps the whole pipeline inside a CPU-only laptop.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Durable artefacts. Two stores, D1 and D2, are used in the data flow diagrams; the others are configuration or output.}\label{tab:ch3-1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.92cm}>{\raggedright\arraybackslash}p{5.05cm}>{\raggedright\arraybackslash}p{1.74cm}>{\raggedright\arraybackslash}p{6.44cm}}
+\toprule
+Artefact & Format and schema & Size & Role \\
+\midrule
+chunks.jsonl & JSON Lines, one Chunk per line & 2,163 rows & Retrieval unit; carries law, hierarchy, citation, character offsets and SHA-256 of its text \\
+Dense index & Chroma collection, cosine space & 2,163 vectors of 384 dimensions & Semantic retrieval arm \\
+BM25 index & rank\_\allowbreak{}bm25 object, serialised & 2,163 documents & Lexical retrieval arm \\
+predicates.jsonl & JSON Lines, one Predicate per line & 2,040 rows & Grounded obligations that the engine reasons over \\
+golden cases & JSON, one GoldenCase per file & 17 cases, 31 findings & Labels, splits and adjudication flags \\
+reports & JSON Report, one per request & on demand & Output with findings, proof, provenance and disclaimer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Chunk records the law, the instrument version, the document title, the hierarchy of headings, the citation and a short citation, an optional parent chunk, the text, the character span in the source, the SHA-256 of the text, a token estimate, topics, the source URL and the retrieval date. The citation header is part of what is embedded, so a chunk can be quoted on its own without losing its address.
+
+A Predicate is the unit the engine reads. Its fields fall into four groups, and the schema rejects a row that breaks any of them.
+
+\begin{table}[H]
+\centering
+\small
+\caption{The Predicate schema in four groups. Confidence is a band, not a calibrated probability.}\label{tab:ch3-2}
+\begin{tabular}{>{\centering\arraybackslash}p{1.60cm}>{\raggedright\arraybackslash}p{6.26cm}>{\raggedright\arraybackslash}p{7.97cm}}
+\toprule
+Group & Fields & Why the field exists \\
+\midrule
+Identity & predicate\_\allowbreak{}id, chunk\_\allowbreak{}id, citation, law & A finding must name the provision and resolve back to the chunk it came from \\
+Obligation & modality, actor, action, data\_\allowbreak{}category, object\_\allowbreak{}text, condition\_\allowbreak{}text, trigger & Says what must, may or must not be done, to which data, and when the duty starts \\
+Constraint & numeric (quantity, unit, direction, period), exceptions & Puts the obligation on a numeric axis; the direction (upper or lower bound) is what makes a conflict decidable \\
+Evidence & evidence quote, character span, extraction model and prompt version & The quote must be an exact substring of the chunk, so every predicate can be checked without the model \\
+Governance & confidence, human\_\allowbreak{}reviewed, notes & Separates machine output from reviewed rows; seven rules that the golden set depends on are hand-curated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two schema rules are worth naming because they encode decisions. A numeric constraint requires a classified action, so a row cannot carry a number whose obligation is unknown. A profile that contains what looks like personal data is rejected outright, because the tool must never receive data about an identifiable person. Both rules are enforced by validators, not by convention.
+
+\section{System Architecture}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_architecture.png}
+\caption{System architecture: six stages and the artefacts they exchange. Only extraction calls a model, and it runs offline.}\label{fig:ch3-1}
+\end{figure}
+
+The pipeline is a straight line with three durable artefacts. Statute text is ingested and chunked once, retrieval and extraction produce the predicate file once, and the reasoning stage reads only that file. The report stage is a pure function of the profile and the predicate file, so review can reproduce any verdict from the two inputs alone. Authorisation, storage and the web layer sit around this line and are described in Chapter 4.
+
+\section{Data Flow Diagram (Level 0 and Level 1)}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_dfd0.png}
+\caption{Level-0 data flow diagram: one process, three external entities, no data stores.}\label{fig:ch3-2}
+\end{figure}
+
+The context diagram has one process, 0.0, and three external entities. The Compliance Officer supplies the processing profile and receives the cited report. The Legal Reviewer receives the report with its review flag and returns a review decision. The Statute Repository is external to the system: statute text enters offline during ingestion, never during a request. The numbering follows Yourdon-DeMarco notation, where the context process is numbered 0.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_dfd1.png}
+\caption{Level-1 data flow diagram: four processes, two stores, three external entities.}\label{fig:ch3-3}
+\end{figure}
+
+Level 1 opens the system. Process 1.0 ingests and chunks the statutes and writes D1, chunks.jsonl. Process 2.0 retrieves and extracts predicates and writes D2, predicates.jsonl; extraction happens here, offline. Process 3.0 applies the applicability filter and detects conflicts, reading D2. Process 4.0 renders and exports the report. The Compliance Officer talks to 3.0 with a profile; the Legal Reviewer talks to 4.0 with a review decision.
+
+Three rules from the department manual are kept: an external entity never reads or writes a store directly, a store is written and read only through a process, and every process has at least one labelled input and one labelled output. The numbering matches the pipeline in Figure 3.1, so a reader can move between the architecture and the data flow without translating names.
+
+\section{Use Case Diagram}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_usecase.png}
+\caption{Use case diagram. Both actors see the same report; only the reviewer closes a flagged finding.}\label{fig:ch3-4}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Actors and use cases. Analysis includes conflict detection: the engine runs inside it and cannot be called on its own.}\label{tab:ch3-3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.22cm}>{\raggedright\arraybackslash}p{4.29cm}>{\raggedright\arraybackslash}p{7.86cm}}
+\toprule
+Actor & Use case & Outcome \\
+\midrule
+Compliance Officer & Select a preset or edit the profile & A schema-valid profile with no personal data \\
+Compliance Officer & Analyse the profile & A cited report with findings and proof steps \\
+Compliance Officer & Export the report & JSON download or printed copy \\
+Legal Reviewer & Review a flagged finding & A recorded decision; the review flag is not removable \\
+Legal Reviewer & Read citations and arithmetic & The same screen the officer used, without editing rights over the verdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Activity Diagram}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_activity.png}
+\caption{Activity diagram for one analysis, including the two decisions that can stop the flow.}\label{fig:ch3-5}
+\end{figure}
+
+The flow starts when the service loads the predicate store once at start-up. The user selects a preset or edits the profile, and the schema validates it; an invalid field returns a field-level error and no report is produced. The engine matches laws to the profile, pairs candidate provisions per law pair and per data category, and applies the applicability filter. The interval intersection then answers one question: is [floor, horizon] empty? An empty interval is CONFLICT, a non-empty one is COMPATIBLE with the stricter rule as the reason. Both branches lead to the report, which always carries the review flag, and to optional export.
+
+\section{Sequence Diagram and Report Lifecycle}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=13.5cm]{../figures/fig_sequence.png}
+\caption{Sequence diagram for one analysis request. No message reaches a language model.}\label{fig:ch3-6}
+\end{figure}
+
+The sequence shows why the response is stable. The browser posts a profile to FastAPI, which calls the engine with the cached predicate set. The engine runs the applicability filter and the interval intersection and returns a Report object. The API serialises that object, and the same profile always produces the same bytes. The only model call in the system happened earlier, during extraction, and is cached by prompt hash.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Report lifecycle. Each transition is a testable guard, and the path is the same for every profile of the same shape.}\label{tab:ch3-4}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.62cm}>{\raggedright\arraybackslash}p{7.91cm}>{\raggedright\arraybackslash}p{3.84cm}}
+\toprule
+State & Guard or event & Next state \\
+\midrule
+Profile draft & User submits the form & Schema validated \\
+Schema validated & Every field passes the model validators & Laws resolved \\
+Laws resolved & At least one law applies to a declared region & Candidates paired \\
+Candidates paired & Predicates loaded from D2 at start-up & Applicability resolved \\
+Applicability resolved & Profile has a declared retention for the category & Findings computed \\
+Findings computed & Interval intersection for each pair & Report rendered \\
+Report rendered & User opens, prints or exports & Human review and export \\
+Human review and export & Profile changed or re-run & Archived / re-run \\
+\bottomrule
+\end{tabular}
+\end{table}

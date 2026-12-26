@@ -1,0 +1,20 @@
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+The project asked whether placing two provisions on a shared numeric axis can decide a cross-jurisdictional conflict better than asking a model to read the same two provisions. On a labelled set of 17 profiles and 31 findings, the answer is yes, by a wide margin, and the result survives being stated carefully: 100.0\% F1 against 75.9\% for similarity and 24.1\% for the same model asked directly, with the caveat that 100\% means agreement with written expectations on a small synthetic set.
+
+Four things are now in place. A reproducible three-jurisdiction corpus of 2,163 chunks with hashes, offsets and citations. A predicate layer of 2,040 rows in which every quote is an exact substring of its source and every row is re-checked by a script. A deterministic engine with two rules, each producing a proof step a reviewer can disagree with. And an evaluation that reports its own gaps, including the 123 chunks still uncovered, the missing second annotator and the absent calibration.
+
+The most useful negative result is that a similarity baseline beats a direct model answer. It says the task is not a reading task: it is arithmetic on a declared value, and no text-only method has access to that value. That is the argument for the architecture, and it is stronger than the headline F1.
+
+\section{Future Scope}
+
+\begin{itemize}
+  \item Close the last 123 uncovered chunks by re-running extraction with the parent-context prompt, then re-measure coverage and field F1 on the full corpus.
+  \item Add the scoped cross-encoder re-ranker and measure it on the same 25 frozen queries, so the retrieval claim becomes a measured one rather than a planned one.
+  \item Add a second annotator to compute Cohen's kappa [17], and build a field-level gold set large enough to replace the 40-row sample.
+  \item Calibrate the confidence band once enough findings exist; until then it stays a band and is never shown as a probability [16].
+  \item Implement further rules (notice, purpose limitation, cross-border transfer) one at a time, each with its own golden cases and proof template.
+  \item Add a lawyer review workflow that records decisions against a finding, so the review flag becomes an auditable step rather than a label.
+\end{itemize}
