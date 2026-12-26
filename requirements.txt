@@ -1,22 +1,17 @@
-fastapi==0.115.0
-uvicorn[standard]==0.32.0
-python-dotenv==1.0.1
-pydantic==2.9.2
-sentence-transformers==3.2.1
-numpy==1.26.4
-chroma-hnswlib==0.7.6
-chromadb==0.5.15
-rank-bm25==0.2.2
-anthropic==0.39.0
-google-generativeai==0.8.3
-ollama==0.3.3
-pypdf==5.0.1
-beautifulsoup4==4.12.3
-pytest==8.3.3
-black==24.10.0
-# Phase 1 ingestion
-pdfplumber==0.11.10
+# Full stack. Ranges, not exact pins: freeze once it works with
+# `python -m pip freeze > requirements.lock.txt` and commit the lock file.
+#
+# No torch and no sentence-transformers: Phase 2 embeddings come from chromadb's
+# ONNX build of all-MiniLM-L6-v2, which is ~80 MB and runs on CPU. That is the
+# difference between a 2 GB install and a 200 MB one on an 8 GB laptop.
+-r requirements-ingest.txt
+-r requirements-retrieval.txt
 
-# Phase 2 retrieval
-posthog==3.7.0
-onnxruntime==1.20.1
+# --- Phase 3: local LLM ---
+ollama>=0.3,<1
+# Optional comparison baseline only (Phase 8). Safe to comment out if unused.
+google-genai>=0.3,<1
+
+# --- Phase 7: API ---
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1

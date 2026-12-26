@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>StatuteRadar — regulatory conflict check</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --bg-2: #efece5;
+    --panel: #ffffff;
+    --panel-solid: #ffffff;
+    --panel-2: #f3f1ea;
+    --line: #e3e0d7;
+    --line-2: #cfcbc0;
+    --text: #17191d;
+    --muted: #5f6672;
+    --muted-2: #838a95;
+    --accent: #0f5b52;
+    --accent-dim: #b9cdc8;
+    --accent-soft: #e9f1ef;
+    --violet: #6b4fa8;
+    --conflict: #b02a1f;
+    --conflict-bg: #fbeceb;
+    --compatible: #1e6b46;
+    --compatible-bg: #eaf3ed;
+    --warn: #8a6100;
+    --radius: 7px;
+    --radius-sm: 5px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+    --shadow: 0 1px 2px rgba(23, 25, 29, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
+    padding: 14px 28px;
+    background: rgba(247, 246, 242, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .mark {
+    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 6px;
+    display: grid; place-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+  }
+  .mark svg { display: block; }
+  .brand h1 {
+    margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600;
+    letter-spacing: -0.01em; line-height: 1.15;
+  }
+  .brand h1 em { font-style: normal; color: var(--accent); }
+  .brand p {
+    margin: 3px 0 0; color: var(--muted-2); font-size: 11.5px;
+    letter-spacing: 0.02em; font-family: var(--mono);
+  }
+  .head-meta { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--compatible); }
+  .pill.warn { color: #7a5a00; border-color: #e8d39a; background: #fdf3da; }
+  .pill.warn .dot { background: var(--warn); }
+
+  /* ---------- layout ---------- */
+  .disclaimer {
+    display: flex; gap: 11px; align-items: flex-start;
+    margin: 18px 28px 0; padding: 11px 15px;
+    border: 1px solid #ecdcb4; border-left: 3px solid var(--warn);
+    border-radius: var(--radius-sm);
+    background: #fdf6e6;
+    color: #6b5310; font-size: 12.5px; line-height: 1.55;
+  }
+  .disclaimer b { color: #4a3a06; }
+  .disclaimer svg { flex: 0 0 auto; margin-top: 2px; }
+
+  main {
+    display: grid; grid-template-columns: minmax(330px, 392px) minmax(0, 1fr);
+    gap: 22px; padding: 20px 28px 64px; align-items: start;
+    max-width: 1440px; margin: 0 auto;
+  }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; padding: 18px 16px 56px; }
+    header { padding: 11px 16px; gap: 10px 14px; }
+    .disclaimer { margin: 14px 16px 0; }
+  }
+  @media (max-width: 820px) {
+    .head-meta { margin-left: 0; }
+    .head-meta .pill:last-child { display: none; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .card > h2 {
+    margin: 0; padding: 12px 16px 11px;
+    display: flex; align-items: center; gap: 9px;
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .card > h2 .count { margin-left: auto; color: var(--muted-2); letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .card .body { padding: 15px 16px 18px; }
+
+  /* ---------- form ---------- */
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .presets button {
+    width: auto; margin: 0; padding: 5px 10px; font-size: 11.5px; font-weight: 500;
+    border-radius: 999px; border: 1px solid var(--line-2);
+    background: var(--panel); color: var(--muted); cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .presets button:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  .section-label {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 9px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted-2);
+  }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .group + .group { margin-top: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { margin-bottom: 11px; }
+  label.cap { display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 5px; }
+  input[type=text], input[type=number], select {
+    width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+    background: var(--panel); border: 1px solid var(--line-2);
+    color: var(--text); font: inherit; font-size: 13.5px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus, input[type=number]:focus, select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 91, 82, 0.14);
+  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px; font-size: 12.5px;
+    border: 1px solid var(--line-2); background: var(--panel); color: var(--muted);
+    cursor: pointer; user-select: none;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .chip input { accent-color: var(--accent); margin: 0; width: 13px; height: 13px; }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 550; }
+
+  table.cats { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.cats th {
+    text-align: left; font-weight: 600; color: var(--muted-2); padding: 0 0 7px;
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  table.cats th:last-child, table.cats td:last-child { text-align: right; }
+  table.cats td { padding: 3px 0; border-top: 1px solid var(--line); }
+  table.cats tr:first-child td { border-top: 0; }
+  table.cats td.days { width: 92px; }
+  table.cats input[type=number] { padding: 5px 8px; font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+  .cat-toggle { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; padding: 6px 0; color: var(--text); }
+  .cat-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .track {
+    width: 30px; height: 17px; border-radius: 999px; background: #dcd9d0;
+    border: 1px solid var(--line-2); position: relative; flex: 0 0 auto;
+    transition: background .16s, border-color .16s;
+  }
+  .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px;
+    border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(23, 25, 29, 0.25);
+    transition: transform .16s;
+  }
+  .cat-toggle input:checked + .track { background: var(--accent); border-color: var(--accent); }
+  .cat-toggle input:checked + .track::after { transform: translateX(13px); }
+  .cat-toggle input:focus-visible + .track { box-shadow: 0 0 0 3px rgba(15, 91, 82, 0.18); }
+  .cat-name { font-size: 13px; }
+  .cat-days { color: var(--muted-2); font-size: 11px; font-family: var(--mono); }
+
+  .run {
+    width: 100%; margin-top: 20px; padding: 12px 16px;
+    border: 0; border-radius: var(--radius-sm); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    background: var(--accent);
+    color: #ffffff; font: inherit; font-size: 13.5px; font-weight: 650; letter-spacing: 0.01em;
+    transition: background .15s, transform .12s;
+  }
+  .run:hover { background: #0b4a43; }
+  .run:active { transform: translateY(1px); }
+  .run:disabled { background: #9aa5a2; cursor: progress; }
+  .run .spinner {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #ffffff;
+    animation: spin .7s linear infinite; display: none;
+  }
+  .run.busy .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hint { color: var(--muted-2); font-size: 11.5px; margin: 10px 0 0; line-height: 1.55; }
+  kbd {
+    font: inherit; font-size: 10.5px; padding: 1px 5px; border-radius: 3px;
+    border: 1px solid var(--line-2); background: var(--panel-2); color: var(--muted);
+  }
+
+  /* ---------- results ---------- */
+  #out { min-width: 0; display: grid; gap: 16px; }
+
+  .hero-empty { padding: 32px 30px 30px; }
+  .hero-empty h3 {
+    margin: 0 0 8px; font-family: var(--serif); font-size: 25px; font-weight: 600;
+    letter-spacing: -0.01em; line-height: 1.25;
+  }
+  .hero-empty > p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 62ch; }
+  .hero-empty ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 13px; }
+  .hero-empty li {
+    display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start;
+    font-size: 13px; color: var(--muted);
+  }
+  .hero-empty li b { display: block; color: var(--text); font-weight: 650; font-size: 13.5px; margin-bottom: 2px; }
+  .num {
+    width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center;
+    background: var(--accent-soft); border: 1px solid var(--accent-dim); color: var(--accent);
+    font: 600 11.5px/1 var(--mono);
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .legend span {
+    font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--panel-2);
+  }
+
+  .verdict {
+    border-radius: var(--radius); border: 1px solid var(--line); border-left: 3px solid var(--conflict);
+    padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: center;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .verdict.clean { border-left-color: var(--compatible); }
+  .verdict .big { display: flex; align-items: baseline; gap: 9px; }
+  .verdict .big b {
+    font-family: var(--serif); font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .verdict .big span { font-size: 12.5px; color: var(--muted); }
+  .verdict .title { font-size: 15.5px; font-weight: 650; letter-spacing: -0.005em; }
+  .verdict .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .tile {
+    min-width: 84px; padding: 9px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--panel-2);
+  }
+  .tile b { display: block; font-size: 19px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted-2); }
+  .tile.c b { color: var(--conflict); }
+  .tile.k b { color: var(--compatible); }
+
+  .applic { display: flex; flex-wrap: wrap; gap: 7px; }
+  .applic span {
+    font-size: 11.5px; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .applic span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .applic span.APP { color: var(--compatible); border-color: #b9d6c4; background: var(--compatible-bg); }
+  .applic span.NOT { color: var(--muted-2); text-decoration: line-through; }
+
+  .finding { overflow: hidden; position: relative; }
+  .finding::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--line-2);
+  }
+  .finding.CONFLICT::before { background: var(--conflict); }
+  .finding.COMPATIBLE::before { background: var(--compatible); }
+  .finding .head { padding: 13px 18px 12px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 9px 12px; align-items: center; background: var(--panel-2); }
+  .badge {
+    padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; font-family: var(--mono);
+  }
+  .badge.CONFLICT { background: var(--conflict-bg); color: var(--conflict); border: 1px solid #edc7c2; }
+  .badge.COMPATIBLE { background: var(--compatible-bg); color: var(--compatible); border: 1px solid #bcd8c7; }
+  .badge.INDEPENDENT { background: var(--panel); color: var(--muted); border: 1px solid var(--line-2); }
+  .cat-tag {
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); padding: 3px 8px; border-radius: 4px;
+  }
+  .conf { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted-2); }
+  .meter { width: 54px; height: 4px; border-radius: 999px; background: #e6e3da; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); }
+  .finding .body { padding: 16px 18px 18px; }
+
+  .provisions { display: grid; gap: 10px; margin-bottom: 16px; }
+  @media (min-width: 1180px) { .provisions.two { grid-template-columns: 1fr 1fr; } }
+  .prov {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 12px 14px; min-width: 0;
+  }
+  .prov .cite { font-size: 12.5px; font-weight: 650; margin-bottom: 7px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+  .prov .law { color: var(--muted-2); font-weight: 400; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--mono); }
+  .prov blockquote {
+    margin: 0; padding-left: 11px; border-left: 2px solid var(--accent-dim); color: #3f4753;
+    font-family: var(--serif); font-size: 13.5px; line-height: 1.62;
+  }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    position: relative; padding: 0 0 14px 30px; font-size: 13px; color: #3a414c;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -1px;
+    width: 19px; height: 19px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); border: 1px solid var(--accent-dim); color: var(--accent);
+    font: 600 9.5px/1 var(--mono);
+  }
+  .steps li:not(:last-child)::after {
+    content: ""; position: absolute; left: 9px; top: 21px; bottom: 0; width: 1px; background: var(--line);
+  }
+  .steps .kind {
+    font-family: var(--mono); font-size: 9px; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--violet); margin-right: 8px;
+  }
+  .steps .values {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+  }
+  .steps .values code {
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 2px 6px;
+  }
+
+  details.trace { margin-top: 4px; }
+  details.trace > summary {
+    cursor: pointer; font-size: 11px; color: var(--muted-2); list-style: none;
+    display: inline-flex; align-items: center; gap: 6px; user-select: none;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  details.trace > summary::-webkit-details-marker { display: none; }
+  details.trace > summary::before { content: "▸"; font-size: 9px; transition: transform .15s; }
+  details.trace[open] > summary::before { transform: rotate(90deg); }
+  details.trace > summary:hover { color: var(--accent); }
+
+  .explain {
+    margin-top: 14px; font-size: 12.8px; line-height: 1.65; color: #3a414c;
+    background: var(--panel-2);
+    border: 1px solid var(--line); border-left: 2px solid var(--accent-dim);
+    border-radius: 4px; padding: 12px 14px;
+  }
+  .explain b { color: var(--accent); font-weight: 650; }
+
+  .err {
+    padding: 15px 17px; border-radius: var(--radius);
+    background: var(--conflict-bg); border: 1px solid #edc7c2; border-left: 3px solid var(--conflict);
+    color: #7c2a22;
+    font-size: 13px; white-space: pre-wrap; line-height: 1.55;
+  }
+  .err b { display: block; margin-bottom: 6px; color: var(--conflict); }
+
+  .emptystate {
+    padding: 24px 24px; border: 1px dashed var(--line-2); border-radius: var(--radius);
+    background: var(--panel); color: var(--muted); font-size: 13.5px; line-height: 1.6;
+  }
+  .emptystate b { color: var(--text); }
+
+  .meta { padding: 16px 18px 18px; }
+  .meta h3 {
+    margin: 0 0 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted-2); font-weight: 700;
+  }
+  .meta h3:not(:first-child) { margin-top: 20px; }
+  .meta ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+  .meta .ids {
+    display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono); font-size: 10.5px;
+  }
+  .meta .ids code {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 3px 7px; color: var(--muted);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .actions button {
+    width: auto; margin: 0; padding: 8px 13px; font-size: 12.5px; font-weight: 550;
+    border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--panel);
+    color: var(--text); cursor: pointer; transition: border-color .15s, color .15s, background .15s;
+  }
+  .actions button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px);
+    padding: 9px 16px; border-radius: 999px; font-size: 12.5px;
+    background: #1f2227; border: 1px solid #1f2227; color: #f6f5f1;
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .skeleton { height: 96px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(100deg, #f1efe9 30%, #f8f7f3 50%, #f1efe9 70%); background-size: 220% 100%; animation: shimmer 1.3s infinite linear; }
+  @keyframes shimmer { to { background-position: -120% 0; } }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    header, .disclaimer, main > section:first-child, .actions, .toast { display: none !important; }
+    main { display: block; padding: 0; max-width: none; }
+    .card, .verdict { box-shadow: none; border-color: #ccc; background: #fff; }
+    .prov, .explain, .tile, .steps .values code, .card > h2, .finding .head { background: #f7f7f7; border-color: #ddd; color: #111; }
+    .prov blockquote, .steps li, .explain { color: #222; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#0f5b52" stroke-opacity=".4" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="5" stroke="#0f5b52" stroke-opacity=".6" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="1.6" fill="#0f5b52"/>
+        <path d="M12 12 L19 6" stroke="#0f5b52" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Statute<em>Radar</em></h1>
+      <p>GDPR · DPDP Act 2023 + Rules 2025 · CCPA/CPRA</p>
+    </div>
+  </div>
+  <div class="head-meta">
+    <span class="pill" id="health"><span class="dot"></span> loading corpus…</span>
+    <span class="pill">deterministic · no model at request time</span>
+  </div>
+</header>
+
+<div class="disclaimer">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.6 20h18.8L12 3Z" stroke="#8a6100" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.2" stroke="#8a6100" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#8a6100"/></svg>
+  <div><b>Decision support only — not legal advice.</b> Every finding requires review by a
+  qualified lawyer. The tool reads statutes, not contracts; it models two rules
+  (erasure vs retention; age-gated consent) and takes no personal data.</div>
+</div>
+
+<main>
+  <section class="card" aria-label="Profile">
+    <h2>Your data flows <span class="count" id="formCount"></span></h2>
+    <div class="body">
+      <div class="presets" role="group" aria-label="Example scenarios">
+        <button type="button" data-preset="conflict">180-day conflict</button>
+        <button type="button" data-preset="compatible">365-day compatible</button>
+        <button type="button" data-preset="children">Children's consent</button>
+        <button type="button" data-preset="eu">EU only</button>
+      </div>
+
+      <div class="group" style="margin-top:14px">
+        <div class="section-label">Upload statute document</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input type="file" id="uploadFile" accept=".json,.jsonl,.txt,.md,.text" style="flex:1;min-width:0;font-size:12.5px">
+          <button type="button" id="uploadBtn" class="run" style="width:auto;margin:0;padding:6px 12px;font-size:12px">Upload</button>
+        </div>
+        <p class="hint" id="uploadStatus" style="margin-top:6px">Upload a predicates .jsonl file, a workflow .json file, or a statute .txt/.md file. Workflow files are analysed against the corpus immediately.</p>
+      </div>
+
+      <div class="group">
+        <div class="row">
+          <div class="field">
+            <label class="cap" for="org">Organisation</label>
+            <input id="org" type="text" value="Northwind Retail" maxlength="120" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="cap" for="sector">Sector</label>
+            <input id="sector" type="text" value="retail" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="cap" for="band">Employees</label>
+          <select id="band">
+            <option>1-10</option><option selected>11-50</option>
+            <option>51-250</option><option>251-1000</option><option>1000+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="section-label">Establishments / users</div>
+        <div class="chips" id="jurisdictions">
+          <label class="chip on"><input type="checkbox" value="EU" checked> EU</label>
+          <label class="chip on"><input type="checkbox" value="IN" checked> India</label>
+          <label class="chip"><input type="checkbox" value="US"> California</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="section-label">Data categories</div>
+        <table class="cats">
+          <thead><tr><th>Category</th><th>Retention (days)</th></tr></thead>
+          <tbody id="cats"></tbody>
+        </table>
+      </div>
+
+      <div class="group">
+        <div class="section-label">Subjects</div>
+        <div class="chips">
+          <label class="chip" id="childrenChip">
+            <input type="checkbox" id="children"> processes children's data
+          </label>
+        </div>
+      </div>
+
+      <button class="run" id="go" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="goLabel">Analyse profile</span>
+      </button>
+      <p class="hint" id="status">Reads 2,040 extracted provisions. No model call — the same
+        profile always returns the same report. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run.</p>
+    </div>
+  </section>
+
+  <section id="out" aria-live="polite">
+    <div class="card hero-empty">
+      <h3>Two statutes, one retention number, two answers.</h3>
+      <p>A company keeps support tickets 180 days. GDPR Art. 17 lets the customer demand
+        erasure by then; DPDP Rules 2025 r. 8(3) requires keeping them for at least 365.
+        Retrieval finds both sentences instantly — the hard part is whether the interval
+        between them is empty.</p>
+      <ul>
+        <li><span class="num">1</span><div><b>Deterministic engine</b>
+          A model read the statutes once, offline, into 2,040 predicates. Conflicts are
+          decided by intersected intervals, not by a model at question time.</div></li>
+        <li><span class="num">2</span><div><b>Every verdict is checkable</b>
+          Both provisions appear with their verbatim text, and the arithmetic step that
+          produced the label is printed so you can disagree with it.</div></li>
+        <li><span class="num">3</span><div><b>Silence is a result</b>
+          An undeclared retention produces no finding. The tool does not guess when the
+          profile has said nothing to reason about.</div></li>
+      </ul>
+      <div class="legend">
+        <span>CONFLICT — no single action satisfies both</span>
+        <span>COMPATIBLE — the stricter rule satisfies both</span>
+        <span>INDEPENDENT — different situations</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CATEGORIES = [
+  ["contact", "Contact details"],
+  ["identity", "Identity data"],
+  ["financial", "Financial data"],
+  ["health", "Health data"],
+  ["biometric", "Biometric data"],
+  ["children_data", "Children's data"],
+  ["location", "Location data"],
+  ["traffic_data", "Logs / traffic data"],
+  ["credentials", "Credentials"],
+];
+const DEFAULT_RETENTION = {
+  contact: 180, identity: 365, financial: 2555, health: 2555,
+  biometric: 90, children_data: 365, location: 90, traffic_data: 365, credentials: 30,
+};
+const DEFAULT_TICKED = ["contact", "financial", "traffic_data", "credentials"];
+const COUNTRY_MAP = { EU: ["DE", "FR", "IE"], IN: ["IN"], US: ["US"] };
+
+const $ = (sel) => document.querySelector(sel);
+const catsBody = $("#cats");
+
+CATEGORIES.forEach(([value, label]) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML =
+    '<td><label class="cat-toggle"><input type="checkbox" data-cat="' + value + '">' +
+    '<span class="track"></span><span class="cat-name">' + label + "</span></label></td>" +
+    '<td class="days"><input type="number" min="0" max="36500" step="1" value="' +
+    DEFAULT_RETENTION[value] + '" data-days="' + value + '" aria-label="' + label +
+    ' retention in days"></td>';
+  catsBody.appendChild(tr);
+});
+
+const catBox = (name) => document.querySelector('input[data-cat="' + name + '"]');
+const dayBox = (name) => document.querySelector('input[data-days="' + name + '"]');
+const jurisBox = (value) =>
+  [...document.querySelectorAll("#jurisdictions input")].find((c) => c.value === value);
+
+function syncChips() {
+  document.querySelectorAll("#jurisdictions input").forEach((cb) => {
+    cb.closest(".chip").classList.toggle("on", cb.checked);
+  });
+  $("#childrenChip").classList.toggle("on", $("#children").checked);
+  const ticked = document.querySelectorAll("input[data-cat]:checked");
+  ticked.forEach((cb) => {
+    cb.closest(".cat-toggle").style.color = "";
+  });
+  $("#formCount").textContent = ticked.length + " selected";
+}
+
+document.querySelectorAll("#jurisdictions input").forEach((cb) =>
+  cb.addEventListener("change", syncChips)
+);
+$("#children").addEventListener("change", syncChips);
+catsBody.addEventListener("change", syncChips);
+
+const PRESETS = {
+  conflict: { cats: { contact: 180 }, jurisdictions: ["EU", "IN"], children: false },
+  compatible: { cats: { contact: 365 }, jurisdictions: ["EU", "IN"], children: false },
+  children: { cats: { children_data: 365 }, jurisdictions: ["EU", "IN", "US"], children: true },
+  eu: { cats: { contact: 180 }, jurisdictions: ["EU"], children: false },
+};
+
+document.querySelectorAll("[data-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const preset = PRESETS[btn.dataset.preset];
+    CATEGORIES.forEach(([key]) => {
+      const box = catBox(key);
+      box.checked = Object.prototype.hasOwnProperty.call(preset.cats, key);
+      if (preset.cats[key]) dayBox(key).value = preset.cats[key];
+    });
+    ["EU", "IN", "US"].forEach((value) => {
+      jurisBox(value).checked = preset.jurisdictions.includes(value);
+    });
+    $("#children").checked = preset.children;
+    syncChips();
+    toast("Loaded: " + btn.textContent);
+  });
+});
+
+function countries() {
+  const picked = [...document.querySelectorAll("#jurisdictions input:checked")].map((c) => c.value);
+  const out = new Set();
+  picked.forEach((j) => COUNTRY_MAP[j].forEach((c) => out.add(c)));
+  return [...out].length ? [...out] : ["DE"];
+}
+
+function buildProfile() {
+  const ticked = [...document.querySelectorAll("input[data-cat]:checked")];
+  if (!ticked.length) throw new Error("Select at least one data category.");
+  const categories = ticked.map((c) => c.dataset.cat);
+  const countries_ = countries();
+  const children = $("#children").checked;
+  if (children && !categories.includes("children_data")) categories.push("children_data");
+  return {
+    profile_id: "web_" + Date.now().toString(36),
+    created_at: new Date().toISOString().slice(0, 19) + "Z",
+    organisation: {
+      name: $("#org").value.trim() || "Unnamed organisation",
+      sector: $("#sector").value.trim() || "unspecified",
+      employee_band: $("#band").value,
+      establishment_countries: countries_,
+    },
+    user_countries: countries_,
+    processing: categories.map((c) => ({ category: c, purposes: [], includes_children: children })),
+    storage: [],
+    retention: categories.map((c) => ({
+      category: c,
+      days: Math.max(0, Number(dayBox(c).value) || 0),
+    })),
+    transfers: [],
+    children: children
+      ? { processes_children_data: true, youngest_subject_age: 16, age_assurance: "self_declared", parental_consent: "none" }
+      : {},
+  };
+}
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let lastReport = null;
+
+function toast(message) {
+  const el = $("#toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function heading(report) {
+  const s = report.summary || { conflict: 0, compatible: 0, total: 0 };
+  const clean = s.conflict === 0;
+  const title = s.total === 0
+    ? "No conflict on the two rules this tool implements"
+    : clean
+      ? "No conflict — the stricter rule satisfies both"
+      : s.conflict === 1 ? "One conflict needs a decision" : s.conflict + " conflicts need a decision";
+  const sub = s.total === 0
+    ? "That is a statement about these two rules, not a clearance."
+    : "Every verdict below shows both provisions and the arithmetic behind it.";
+  return (
+    '<div class="verdict ' + (clean ? "clean" : "") + '">' +
+      '<div class="big" style="color:' + (clean ? "var(--compatible)" : "var(--conflict)") + '">' +
+        "<b>" + s.conflict + "</b><span>conflict" + (s.conflict === 1 ? "" : "s") + "</span>" +
+      "</div>" +
+      '<div><div class="title">' + esc(title) + '</div><div class="sub">' + esc(sub) + "</div></div>" +
+      '<div class="tiles">' +
+        '<div class="tile c"><b>' + s.conflict + "</b><span>conflict</span></div>" +
+        '<div class="tile k"><b>' + s.compatible + "</b><span>compatible</span></div>" +
+        '<div class="tile"><b>' + s.total + "</b><span>findings</span></div>" +
+      "</div>" +
+    "</div>"
+  );
+}
+
+function findingCard(f) {
+  const provisions = (f.provisions || []).map((p) =>
+    '<div class="prov">' +
+      '<div class="cite">' + esc(p.citation) +
+        ' <span class="law">' + esc(p.law) + "</span></div>" +
+      "<blockquote>" + esc(p.quote) + "</blockquote>" +
+    "</div>"
+  ).join("");
+
+  const steps = (f.proof || []).map((st) => {
+    const values = (st.values || []).map((v) => "<code>" + esc(v) + "</code>").join("");
+    return "<li><span class=\"kind\">" + esc(st.kind) + "</span>" + esc(st.statement) +
+      (values ? '<span class="values">' + values + "</span>" : "") + "</li>";
+  }).join("");
+
+  const conf = Math.round((f.confidence || 0) * 100);
+  return (
+    '<article class="card finding ' + esc(f.label) + '">' +
+      '<div class="head">' +
+        '<span class="badge ' + esc(f.label) + '">' + esc(f.label) + "</span>" +
+        '<span class="cat-tag">' + esc(f.category) + "</span>" +
+        '<span class="conf"><span class="meter"><i style="width:' + conf + '%"></i></span>' +
+          conf + "% · " + esc(f.confidence_band || "uncalibrated") + "</span>" +
+      "</div>" +
+      '<div class="body">' +
+        '<div class="provisions two">' + provisions + "</div>" +
+        '<details class="trace" open><summary>Proof trace · ' + (f.proof || []).length + " steps</summary>" +
+          '<ol class="steps" style="margin-top:12px">' + steps + "</ol></details>" +
+        '<div class="explain">' + esc(f.explanation) + "</div>" +
+      "</div>" +
+    "</article>"
+  );
+}
+
+function render(report) {
+  lastReport = report;
+  const findings = report.findings || [];
+  const applic = (report.applicability || [])
+    .map((a) => '<span class="' + (a.status === "applies" ? "APP" : "NOT") + '">' +
+      esc(a.law) + ": " + esc(a.status) + "</span>")
+    .join("");
+
+  const empty = '<div class="emptystate"><b>No finding on the two rules this prototype implements.</b> ' +
+    "The profile declares no retention for an applicable category, or the laws do not overlap " +
+    "on one. That is a statement about those rules, not a clearance: breach notice, transfers " +
+    "and sectoral regulators are out of scope.</div>";
+
+  const limits = (report.limitations || []).map((l) => "<li>" + esc(l) + "</li>").join("");
+  const meta =
+    '<div class="card meta">' +
+      "<h3>Limitations</h3><ul>" + limits + "</ul>" +
+      "<h3>Report</h3>" +
+      '<div class="ids">' +
+        "<code>" + esc(report.report_id) + "</code>" +
+        "<code>v" + esc(report.tool_version) + "</code>" +
+        "<code>schema " + esc(report.schema_version) + "</code>" +
+        "<code>profile " + esc((report.profile_sha256 || "").slice(0, 12)) + "…</code>" +
+      "</div>" +
+      '<p class="hint" style="margin-top:12px">' + esc(report.disclaimer) + "</p>" +
+      '<div class="actions">' +
+        '<button type="button" id="download">Download JSON</button>' +
+        '<button type="button" id="copy">Copy citations</button>' +
+        '<button type="button" id="print">Print report</button>' +
+      "</div>" +
+    "</div>";
+
+  $("#out").innerHTML =
+    heading(report) +
+    (applic ? '<div class="applic">' + applic + "</div>" : "") +
+    (findings.map(findingCard).join("") || empty) +
+    meta;
+
+  const download = $("#download");
+  if (download) {
+    download.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = report.report_id + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Report downloaded");
+    });
+  }
+  const copy = $("#copy");
+  if (copy) {
+    copy.addEventListener("click", async () => {
+      const cites = findings.flatMap((f) => (f.provisions || []).map((p) => p.citation));
+      const unique = [...new Set(cites)];
+      try {
+        await navigator.clipboard.writeText(unique.join("\n"));
+        toast(unique.length + " citations copied");
+      } catch (err) {
+        toast("Clipboard blocked by the browser");
+      }
+    });
+  }
+  const print = $("#print");
+  if (print) print.addEventListener("click", () => window.print());
+}
+
+async function run() {
+  const out = $("#out");
+  const status = $("#status");
+  const btn = $("#go");
+  let profile;
+  try {
+    profile = buildProfile();
+  } catch (err) {
+    out.innerHTML = '<div class="err"><b>Cannot build the profile</b>' + esc(err.message) + "</div>";
+    return;
+  }
+  btn.disabled = true;
+  btn.classList.add("busy");
+  $("#goLabel").textContent = "Analysing…";
+  status.textContent = "Intersecting retention intervals…";
+  out.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+  try {
+    const res = await fetch("/api/analyse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const detail = Array.isArray(data.detail)
+        ? data.detail.map((d) => (d.loc || []).join(".") + ": " + d.msg).join("\n")
+        : data.detail || "request rejected";
+      out.innerHTML = '<div class="err"><b>Request rejected</b>' + esc(detail) + "</div>";
+      status.textContent = "Request rejected — check the profile fields.";
+    } else {
+      render(data);
+      status.textContent =
+        "Report " + data.report_id + " · " + data.summary.total + " finding(s) · deterministic, no model call.";
+    }
+  } catch (err) {
+    out.innerHTML = '<div class="err"><b>Network error</b>' + esc(err.message) + "</div>";
+    status.textContent = "Could not reach the API.";
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    $("#goLabel").textContent = "Analyse profile";
+  }
+}
+
+$("#go").addEventListener("click", run);
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+    e.preventDefault();
+    if (!$("#go").disabled) run();
+  }
+});
+
+async function health() {
+  try {
+    const res = await fetch("/api/health");
+    const data = await res.json();
+    $("#health").innerHTML = '<span class="dot"></span>' +
+      Number(data.predicates).toLocaleString() + " provisions · " + data.curated + " hand-reviewed";
+    $("#status").textContent = "Reads " + Number(data.predicates).toLocaleString() +
+      " extracted provisions. No model call — the same profile always returns the same report. Ctrl+Enter to run.";
+  } catch (err) {
+    $("#health").outerHTML = '<span class="pill warn">corpus unavailable</span>';
+  }
+}
+
+DEFAULT_TICKED.forEach((c) => { catBox(c).checked = true; });
+syncChips();
+health();
+
+// ---- file upload ----
+$("#uploadBtn").addEventListener("click", async () => {
+  const input = $("#uploadFile");
+  const status = $("#uploadStatus");
+  if (!input.files || !input.files.length) {
+    status.textContent = "Choose a file first.";
+    return;
+  }
+  const file = input.files[0];
+  const btn = $("#uploadBtn");
+  btn.disabled = true;
+  btn.textContent = "Uploading…";
+  status.textContent = "Uploading " + file.name + "…";
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/upload", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) {
+      const detail = data.detail || data;
+      status.textContent = "Upload failed: " + (typeof detail === "string" ? detail : JSON.stringify(detail));
+    } else if (data.type === "predicates") {
+      status.textContent = "Added " + data.added + " predicate(s). Corpus now has " + data.total_predicates + " provisions. Re-running health…";
+      await health();
+    } else if (data.type === "workflow") {
+      const r = data.report;
+      const s = (r && r.summary) ? r.summary : { conflict: 0, compatible: 0, total: 0 };
+      status.textContent = "Workflow analysed: " + s.conflict + " conflict(s), " + s.compatible + " compatible, " + s.total + " finding(s).";
+      if (data.extracted) {
+        status.textContent += " (Extracted: " + data.extracted.organisation + ", " + data.extracted.categories.join(", ") + ")";
+      }
+      if (r) render(r);
+    } else {
+      status.textContent = data.chunks_created + " chunks created. " + (data.note || "");
+    }
+  } catch (err) {
+    status.textContent = "Upload error: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Upload";
+    input.value = "";
+  }
+});
+</script>
+</body>
+</html>

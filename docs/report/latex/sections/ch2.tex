@@ -1,0 +1,64 @@
+\chapter{Literature Review}
+
+\section{Review of Existing Work}
+
+Work on regulatory compliance falls into three groups: comparisons of policy text, knowledge-graph and retrieval systems that answer compliance questions, and the retrieval and embedding methods those systems are built from. This section reviews the papers we cite, and for each one states what we took and what we did not.
+
+Sonani and Lohalekar [5] cluster policy documents with BERT embeddings and K-Means to measure how far multi-jurisdictional requirements converge. The paper gave us the framing that several regimes act on one organisation and that divergence can be measured rather than argued. It did not give us a decision procedure: a cluster centroid says that two texts are near each other, not that two duties cannot both be satisfied by one retention policy.
+
+PrivComp-KG [6] builds a knowledge graph over privacy policies and uses a large language model to verify compliance against the graph. ComplianceNLP [7] augments retrieval with a knowledge graph to detect gaps across frameworks. RAGulating compliance [8] organises regulatory question answering as a multi-agent system over a graph. From these three we took one requirement and rejected the architecture: a compliance answer must be grounded in cited source text and must be traceable to it. We did not take the graph store or the model-as-decider, because the answer we need is a number comparison that must be identical on every run.
+
+The two legal-NLP surveys, Katz et al. [9] and Ariai and Demartini [10], gave us the task vocabulary and the list of known difficulties: long documents, citation structure, domain vocabulary, and the absence of shared benchmarks. They did not give a method for conflict detection, because conflict detection between two duties is not a standard task in that literature.
+
+Retrieval-augmented generation [11] supplies the pipeline shape we kept: retrieve first, then decide over the retrieved text. We replaced only its generative step. Sentence-BERT and the MiniLM model [12] give the dense retrieval signal: 384-dimensional embeddings, run through Chroma's ONNX build with no fine-tuning. Okapi BM25 [13] gives the lexical signal that matches statute identifiers such as "r. 8(3)" or "1798.120(c)" exactly, which a general encoder blurs. Reciprocal rank fusion [14] combines the two ranked lists by rank rather than by score, because cosine similarity and BM25 live on different scales; our implementation uses k = 60. Nogueira and Cho [15] describe cross-encoder re-ranking, which we scoped and did not run; the report lists it as planned work and not as a component.
+
+Measurement references complete the list. Guo et al. [16] define expected calibration error, which we do not report because our confidence is a band and not a probability; Cohen [17] defines the agreement coefficient we do not report because no second annotator exists. Both are cited as definitions of the gap, not as methods we applied.
+
+\section{Comparative Analysis of Existing Systems}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparative analysis. The last row is the contribution; the others are the context it is measured against.}\label{tab:ch2-1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.80cm}>{\raggedright\arraybackslash}p{2.12cm}>{\raggedright\arraybackslash}p{3.07cm}>{\raggedright\arraybackslash}p{2.23cm}>{\raggedright\arraybackslash}p{5.72cm}}
+\toprule
+Work & Unit of analysis & Decision made by & Output & Limit for our question \\
+\midrule
+Sonani \& Lohalekar [5] & Policy documents & Clustering (K-Means over BERT vectors) & Convergence measure across jurisdictions & No decision on a pair of duties; no declared policy variable \\
+PrivComp-KG [6] & Policy statements against a knowledge graph & LLM over graph evidence & Compliance verdict with evidence & Verdict is generated, so it is not reproducible byte for byte \\
+ComplianceNLP [7] & Framework requirements & Graph-augmented retrieval + LLM & Gap list & Gaps are textual; no arithmetic and no proof \\
+RAGulating compliance [8] & Regulatory questions & Multi-agent LLM & Answer with citations & No interval model; same text gives same answer for any retention value \\
+RAG [11] & Any knowledge task & Generator conditioned on retrieved text & Free text & Generation is the step that makes the verdict unstable \\
+StatuteRadar (this work) & Provision pair applied to a declared profile & Deterministic interval engine & Verdict + proof + citations & Two rules, three jurisdictions, synthetic profiles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Research Gap Analysis}
+
+Four gaps follow from the review, and the project answers only the first three.
+
+\begin{itemize}
+  \item \noindent\textbf{G1 --- Similarity has no variable.} Text-level systems compare provisions, but the question is whether a declared number falls inside the interval the provisions allow. No reviewed system makes the declared value part of the comparison.
+  \item \noindent\textbf{G2 --- Generated verdicts are not reproducible.} Where a model decides, the same pair can receive a different verdict on a second run, and the audit trail stops at the prompt. A regulated decision needs a fixed procedure and a named step for each conclusion.
+  \item \noindent\textbf{G3 --- Duties are not placed on one axis.} The literature describes obligations as text or as graph nodes. It does not reformulate an erasure duty as an upper bound and a retention floor as a lower bound, which is what makes the comparison decidable.
+  \item \noindent\textbf{G4 --- Evaluation practice is weak (not solved here).} Small labelled sets, unreported calibration and single annotators are common. We report these as limitations instead of claiming to have fixed them.
+\end{itemize}
+
+\section{Specific Objectives after Gap Analysis}
+
+The gap analysis narrows the three objectives of Section 1.5 into measurable targets:
+
+\begin{itemize}
+  \item \noindent\textbf{S1 ---} produce a corpus in which every citation can be re-verified against the source text (target: 0 hash or offset failures over 2,163 chunks).
+  \item \noindent\textbf{S2 ---} extract predicates whose evidence quote is an exact substring of the cited chunk (target: 0 ungrounded rows), and decide with rules that can be read in one page (target: 2 rules, each with a proof trace).
+  \item \noindent\textbf{S3 ---} compare the engine with a direct-model baseline and a similarity baseline on one frozen set, scored by one function (target: 17 cases, 31 findings, both baselines reported).
+\end{itemize}
+
+\section{Proposed Solution in One Paragraph}
+
+StatuteRadar converts the legal question into arithmetic on one axis. Each provision is read once, offline, into a predicate that records what it constrains (retention days, minimum consent age), in which direction, with which exceptions, and with the exact quote that justifies it. For a declared profile, the engine filters the predicates that apply, pairs them per law pair and per category, and intersects the permitted intervals. An empty intersection is CONFLICT; a non-empty one is COMPATIBLE and the stricter rule is shown as the reason. The proof text, the two quotes and the review flag travel with the finding, so a reviewer can check every step without trusting the tool.
+
+\section{Summary}
+
+Existing systems either compare text or answer questions. Neither turns two duties into bounds on a shared variable and decides the intersection. That single change --- a symbolic step over grounded predicates --- is the contribution this report measures, and the next chapter describes the design that implements it.
