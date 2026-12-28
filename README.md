@@ -1,4 +1,4 @@
-# StatuteRadar-r
+# StatuteRadar
 
 **Cross-jurisdictional regulatory conflict detection for data flows - a
 neuro-symbolic prototype.**
